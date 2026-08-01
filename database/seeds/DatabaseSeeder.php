@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
+        $this->call(DivisionSeeder::class);
         $this->call(SystemSeeder::class);
         $this->call(AnnouncementSeeder::class);
     }

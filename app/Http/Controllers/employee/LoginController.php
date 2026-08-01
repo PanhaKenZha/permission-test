@@ -31,11 +31,12 @@ class LoginController extends Controller
             'email' => $request->email,
             'password' => $request->password,
         ];
-        $employee = Auth::guard('karyawan')->attempt($credential);
-        if (Auth::guard('karyawan')->attempt($credential)) {
+        if (Auth::guard('karyawan')->attempt($credential, $request->filled('remember'))) {
             return redirect()->route('employee.dashboard');
         } else {
-            return redirect('/karyawan/login');
+            return redirect('/karyawan/login')
+                ->withInput($request->only('email', 'remember'))
+                ->with('error', 'The email or password is incorrect.');
         }
     }
 

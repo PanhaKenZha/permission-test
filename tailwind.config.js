@@ -4,9 +4,14 @@ module.exports = {
         './resources/js/**/*.js',
         './resources/js/**/*.vue',
     ],
-    darkMode: false,
+    darkMode: 'class',
     theme: {
-        extend: {},
+        extend: {
+            colors: {
+                brand: '#0ea5e9',
+                'brand-dark': '#0284c7',
+            },
+        },
     },
     variants: {
         extend: {},

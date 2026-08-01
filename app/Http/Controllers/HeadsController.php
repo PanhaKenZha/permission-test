@@ -85,10 +85,12 @@ class HeadsController extends Controller
 
     public function store(request $request){
         $validator = Validator::make($request->all(),[
-            'name' =>'required',
-            'role' =>'required',
-            'email' =>'required',
-            'password' =>'required',
+            'name' =>'required|string|max:255',
+            'role' =>'required|in:admin,head',
+            'email' =>'required|email|max:255|unique:users,email',
+            'divisi_id' => 'required|array|min:1',
+            'divisi_id.*' => 'integer|exists:divisi,id',
+            'password' =>'required|string|min:6',
         ]);
 
         if($validator->fails()){
@@ -115,8 +117,11 @@ class HeadsController extends Controller
     
     public function update(request $request){
         $validator = Validator::make($request->all(),[
-            'name' =>'required',
-            'email' =>'required'
+            'name' =>'required|string|max:255',
+            'role' =>'required|in:admin,head',
+            'email' =>'required|email|max:255',
+            'divisi_id' => 'required|array|min:1',
+            'password' => 'nullable|string|min:6'
         ]);
         if($validator->fails()){
             return redirect()->back()->with(['error'=>'Required Field!']);
@@ -124,7 +129,7 @@ class HeadsController extends Controller
             if($request->password != null){
                 $id = $request->input('id');
                 $user = User::find($id);
-                $user->role = 'employee';
+                $user->role = $request->role;
                 $user->name = $request->name;
                 $user->email = $request->email;
                 $user->divisi_id = implode(',',$request->divisi_id);
@@ -147,7 +152,13 @@ class HeadsController extends Controller
     }
 
     public function destroy($id){
+        if ((int) $id === (int) Auth::id()) {
+            return redirect()->back()->with(['error'=>'You cannot delete your own account.']);
+        }
         $user = User::find($id);
+        if (!$user) {
+            return redirect()->back()->with(['error'=>'User not found.']);
+        }
         $user->delete();
         return redirect()->back()->with(['success'=>'admin Success Destroy !']);
     }

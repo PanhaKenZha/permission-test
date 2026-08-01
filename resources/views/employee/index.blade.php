@@ -1,166 +1,25 @@
-@extends('layouts.base',[
-    'pages'=>'employee',
-])
-@section('modal')
-@include('employee.create')
-
-@endsection
+@extends('layouts.base', ['pages' => 'employee'])
 @section('css-stack')
-
-<!-- begin flash message-->
-@if(session()->has('success'))
-<div class="bg-success float-alert">
-	<i class="flaticon2-shield text-white"></i><span>&nbsp;Success</span>
-	<p class="mt-2">{{session()->get('success')}}</p>
-</div>
-@endif
-@if(session()->has('error'))
-<div class="bg-danger float-alert">
-	<i class="flaticon2-shield text-white"></i><span>&nbsp;Error</span>
-	<p class="mt-2">{{session()->get('error')}}</p>
-</div>
-@endif
-<!-- end flash message-->
+<script>document.documentElement.classList.add('dark')</script>
+<style>
+.admin-main,.admin-page{}.admin-page{padding:20px 28px!important}.admin-topbar{height:58px!important;background:#09203d!important;border-color:#183653!important}.admin-footer{display:none}.em-head{display:flex;align-items:flex-start;justify-content:space-between;margin:2px 0 16px}.em-title{margin:0;color:#f1f5f9;font-size:18px;font-weight:700}.em-sub{margin:3px 0 0;color:#8da2bb;font-size:9px}.em-head-actions{display:flex;gap:7px}.em-btn{display:inline-flex;height:31px;align-items:center;gap:6px;border:1px solid #31516f;border-radius:5px;background:#0d2a4a;padding:0 12px;color:#cbd5e1;font-size:8px;text-decoration:none!important}.em-btn.primary{border-color:#08a8e8;background:#08a8e8;color:#fff}.em-panel{overflow:hidden;border:1px solid #1e4162;border-radius:7px}.em-toolbar{display:flex;gap:8px;padding:10px 12px}.em-search{position:relative;flex:1}.em-search svg{position:absolute;left:11px;top:9px;width:13px;color:#7590ab}.em-input,.em-select{height:31px;border:1px solid #284966;border-radius:5px;background:#0d2a4a;color:#c8d5e3;font-size:8px;outline:0}.em-input{width:100%;padding:0 10px 0 32px}.em-select{padding:0 25px 0 9px}.em-table-wrap{overflow-x:auto}.em-table{width:100%;min-width:790px;border-collapse:collapse}.em-table th{padding:10px 13px;border-top:1px solid #1a3b59;border-bottom:1px solid #1a3b59;color:#7890a9;font-size:7px;text-align:left;text-transform:uppercase}.em-table td{padding:10px 13px;border-bottom:1px solid #173754;color:#b7c7d8;font-size:8px}.em-table tbody tr:hover{background:#0c2949}.em-person{display:flex;align-items:center;gap:9px}.em-avatar{display:grid;width:28px;height:28px;flex:none;place-items:center;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-size:8px;font-weight:700}.em-name{color:#e6eef7;font-weight:700}.em-email{margin-top:2px;color:#71869d;font-size:7px}.em-tag{display:inline-flex;border-radius:999px;background:#0b385b;padding:3px 7px;color:#38bdf8;font-size:7px}.em-role{display:inline-flex;border:1px solid #46617b;border-radius:999px;padding:3px 7px;color:#a8bacd;font-size:7px}.em-status{display:inline-flex;align-items:center;gap:4px;border:1px solid #087e68;border-radius:999px;background:#073d3b;padding:3px 8px;color:#34d399;font-size:7px}.em-status:before{content:'';width:4px;height:4px;border-radius:50%;background:#34d399}.em-actions{display:flex;gap:3px}.em-icon{display:grid;width:24px;height:24px;place-items:center;border:0;border-radius:4px;background:transparent;color:#7890a9;text-decoration:none!important}.em-icon svg{width:12px;height:12px}.em-icon:hover{background:#10385c;color:#38bdf8}.em-footer{display:flex;justify-content:space-between;padding:10px 13px;color:#71869d;font-size:7px}.em-empty{padding:30px!important;color:#71869d!important;text-align:center}
+.em-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(1,10,25,.78);backdrop-filter:blur(4px)}.em-modal.open{display:flex}.em-dialog{width:100%;max-width:560px;border:1px solid #315372;border-radius:8px;background:#0b2443;color:#dbeafe;box-shadow:0 25px 70px rgba(0,0,0,.55)}.em-dialog.import-dialog{max-width:650px}.em-modal-head{display:flex;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #274766}.em-modal-title{margin:0;font-size:12px}.em-modal-sub{margin:2px 0 0;color:#8198b1;font-size:7px}.em-close{border:0;background:transparent;color:#8298ad;font-size:17px}.em-body{padding:14px 16px}.em-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.em-group.full{grid-column:1/-1}.em-label{display:block;margin-bottom:5px;color:#9fb2c7;font-size:7px;font-weight:700;text-transform:uppercase}.em-control{width:100%;height:31px;border:1px solid #31516f;border-radius:4px;background:#0e2b4b;padding:0 9px;color:#e2e8f0;font-size:8px;outline:0}.em-modal-foot{display:flex;justify-content:flex-end;gap:7px;padding:10px 16px;border-top:1px solid #274766}.em-foot-btn{height:29px;border:1px solid #3d5876;border-radius:4px;background:#153453;padding:0 12px;color:#dbeafe;font-size:7px}.em-foot-btn.primary{border-color:#0ea5e9;background:#0ea5e9}.import-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:12px}.drop-zone{display:grid;min-height:165px;place-items:center;border:1px dashed #3d6284;border-radius:6px;background:#0d2a4a;text-align:center}.drop-icon{display:grid;width:36px;height:36px;margin:0 auto 9px;place-items:center;border-radius:50%;background:#103a5f;color:#38bdf8}.drop-title{font-size:9px;font-weight:700}.drop-copy{margin:4px 0 10px;color:#8198b1;font-size:7px}.browse-btn{display:inline-flex;border:0;border-radius:4px;background:#0ea5e9;padding:7px 11px;color:#fff;font-size:7px}.import-tips{border:1px solid #31516f;border-radius:6px;background:#0d2a4a;padding:11px}.import-tips h3{margin:0 0 8px;color:#38bdf8;font-size:8px}.import-tips ul{margin:0;padding-left:14px;color:#9fb2c7;font-size:7px;line-height:1.65}.template-row{display:flex;align-items:center;justify-content:space-between;margin-top:9px;border:1px solid #31516f;border-radius:5px;padding:8px;color:#b7c7d8;font-size:7px}.template-row a{color:#38bdf8}.em-alert{margin-bottom:12px;border-radius:5px;padding:9px 12px;font-size:8px}.em-alert.success{background:#064e3b;color:#6ee7b7}.em-alert.error{background:#541d2a;color:#fda4af}@media(max-width:650px){.em-head,.em-toolbar{align-items:stretch;flex-direction:column}.em-head-actions{flex-wrap:wrap}.em-form-grid,.import-grid{grid-template-columns:1fr}.em-group.full{grid-column:auto}}
+.admin-page{padding:24px!important}.admin-topbar{height:80px!important}.admin-footer{display:block!important}html:not(.dark) .admin-main,html:not(.dark) .admin-page{background:#f4f6f9!important}html:not(.dark) .admin-topbar{background:#fff!important;border-color:#e2e8f0!important}html:not(.dark) .em-title,html:not(.dark) .em-name{color:#1e293b}html:not(.dark) .em-sub{color:#64748b}html:not(.dark) .em-btn{border-color:#cbd5e1;background:#fff;color:#475569}html:not(.dark) .em-btn.primary{border-color:#08a8e8;background:#08a8e8;color:#fff}html:not(.dark) .em-panel{border-color:#d8e0ea;background:#fff}html:not(.dark) .em-input,html:not(.dark) .em-select{border-color:#d8e0ea;background:#f8fafc;color:#475569}html:not(.dark) .em-table th{border-color:#e2e8f0;color:#64748b}html:not(.dark) .em-table td{border-color:#edf1f5;color:#475569}html:not(.dark) .em-table tbody tr:hover{background:#f8fafc}html:not(.dark) .em-tag{background:#e0f2fe;color:#0284c7}html:not(.dark) .em-role{border-color:#cbd5e1;color:#64748b}html:not(.dark) .em-status{border-color:#86efac;background:#ecfdf5;color:#059669}
+</style>
+<style>
+.admin-page{padding:20px 28px!important}.admin-topbar{height:58px!important;background:#09203d!important;border-color:#183653!important}.admin-footer{display:none!important}.em-panel{border-color:#334155!important;background:#1e293b!important}.em-input,.em-select{height:38px!important;border-color:#475569!important;background:#0f172a!important;color:#cbd5e1!important}.em-search svg{color:#7590ab!important}
+</style>
 @endsection
 @section('content')
-<!-- begin:: Subheader -->
-<div class="kt-subheader   kt-grid__item" id="kt_subheader">
-	<div class="kt-container  kt-container--fluid ">
-		<div class="kt-subheader__main">
-			<h3 class="kt-subheader__title">Karyawan</h3>
-			<span class="kt-subheader__separator kt-hidden"></span>
-			<div class="kt-subheader__breadcrumbs">
-				<a href="#" class="kt-subheader__breadcrumbs-home"><i class="flaticon-earth-globe"></i></a>
-			</div>
-		</div>
-		<div class="kt-subheader__toolbar">
-			<div class="kt-subheader__wrapper">
-                <a href="{{asset('download/template-employee.xlsx')}}" class="btn btn-warning btn-elevate btn-icon-sm">
-                    <i class="fa fa-file-import"></i>
-                    Download Template 
-                </a>
-			</div>
-		</div>
-	</div>
-</div>
-<!-- end:: Subheader -->
-<!--content -->
-<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
-    <div class="kt-portlet kt-portlet--mobile">
-        <div class="kt-portlet__head kt-portlet__head--lg">
-            <div class="kt-portlet__head-label">
-                <span class="kt-portlet__head-icon">
-                    <i class="kt-font-brand flaticon-earth-globe"></i>
-                </span>
-                <h3 class="kt-portlet__head-title">
-                    Daftar Karyawan 
-                </h3>
-            </div>
-            <div class="kt-portlet__head-toolbar">
-                <div class="kt-portlet__head-toolbar">
-                    <div class="kt-portlet__head-wrapper">
-                        <div class="kt-portlet__head-actions">
-                            <div class="dropdown dropdown-inline">
-                                <form action="{{route('employeeimport-excel')}}" method="POST" id="form-import" enctype="multipart/form-data">
-                                    {{ csrf_field() }}
-                                    <input type="file" class="form-control" name="import">
-                                </form>
-                            </div>
-                            &nbsp;
-                            <button type="submit" form="form-import" class="btn btn-brand btn-elevate btn-icon-sm">
-                                <i class="fa fa-file-export"></i>
-                                Import
-                            </button>
-                            <a href="javascript:;" data-toggle="modal" data-target="#employeeCreate" class="btn btn-brand btn-elevate btn-icon-sm">
-                                <i class="la la-plus"></i>
-                                Buat 
-                            </a>
-                        </div>
-                    </div>
-                </div>
-               
-            </div>
-        </div>
-        <div class="kt-portlet__body">
+@php $divisionList=DB::table('divisi')->orderBy('name')->get();$divisionNames=$divisionList->pluck('name','id');$scopeIds=array_filter(array_map('intval',explode(',',Auth::user()->divisi_id)));$employees=App\Employee::when(Auth::user()->role==='head',fn($q)=>$q->whereIn('divisi_id',$scopeIds))->orderBy('name')->get(); @endphp
+@if(session('success'))<div class="em-alert success">{{ session('success') }}</div>@endif @if(session('error'))<div class="em-alert error">{{ session('error') }}</div>@endif
+<div class="em-head"><div><h1 class="em-title">Employees</h1><p class="em-sub">Manage and monitor all employee records across divisions.</p></div><div class="em-head-actions"><button class="em-btn" type="button" data-open="importEmployeeModal">Import</button><button class="em-btn primary" type="button" data-open="addEmployeeModal">+ Add New Employee</button></div></div>
+<div class="em-panel"><div class="em-toolbar"><div class="em-search"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="employeeSearch" class="em-input" type="search" placeholder="Search employees by name, ID or email..."></div><select id="employeeDivision" class="em-select"><option value="">All Divisions</option>@foreach($divisionList as $division)<option value="{{ strtolower($division->name) }}">{{ $division->name }}</option>@endforeach</select></div><div class="em-table-wrap"><table class="em-table"><thead><tr><th>Employee</th><th>Employee ID</th><th>Division</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody id="employeeRows">@forelse($employees as $employee)@php $division=$divisionNames[(int)$employee->divisi_id]??'-'; @endphp<tr data-search="{{ strtolower($employee->name.' '.$employee->email.' EMP-'.str_pad($employee->id,4,'0',STR_PAD_LEFT).' '.$division) }}" data-division="{{ strtolower($division) }}"><td><div class="em-person"><span class="em-avatar">{{ strtoupper(substr($employee->name,0,2)) }}</span><span><span class="em-name">{{ $employee->name }}</span><br><span class="em-email">{{ $employee->email }}</span></span></div></td><td>EMP-{{ str_pad($employee->id,4,'0',STR_PAD_LEFT) }}</td><td><span class="em-tag">{{ $division }}</span></td><td><span class="em-role">{{ ucfirst($employee->role) }}</span></td><td><span class="em-status">Active</span></td><td><div class="em-actions"><a class="em-icon" href="{{ url('/employee/edit/'.$employee->id) }}" title="View details"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg></a><a class="em-icon" href="{{ url('/employee/destroy/'.$employee->id) }}" title="Delete" onclick="return confirm('Delete this employee?')"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M4 7h16M9 7V4h6v3m-9 0l1 13h10l1-13"/></svg></a></div></td></tr>@empty<tr><td colspan="6" class="em-empty">No employees found.</td></tr>@endforelse</tbody></table></div><div class="em-footer"><span>Showing {{ $employees->count() }} employees</span><span>Employee Management</span></div></div>
 
-            <!--begin: Datatable -->
-            <div class="row">
-                <div class="col-lg-12">
-                    <table class="table table-striped- table-bordered table-hover table-checkable dataTable no-footer dtr-inline" id="employee-table" >
-                        <thead>
-                            <tr role="row">
-                                <th>Nama</th>
-                                <th>Email</th>
-                                <th>divisi</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td colspan="4"><center>Loading Data</center></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+<div id="addEmployeeModal" class="em-modal"><div class="em-dialog"><div class="em-modal-head"><div><h2 class="em-modal-title">Add New Employee</h2><p class="em-modal-sub">Create an account and assign its division.</p></div><button class="em-close" data-close type="button">&times;</button></div><form action="{{ route('employee.store') }}" method="POST">@csrf<div class="em-body"><div class="em-form-grid"><div class="em-group"><label class="em-label">Full Name</label><input class="em-control" name="name" required></div><div class="em-group"><label class="em-label">Email</label><input class="em-control" type="email" name="email" required></div><div class="em-group"><label class="em-label">Division</label><select class="em-control" name="divisi_id" required><option value="">Select division</option>@foreach($divisionList as $division)<option value="{{ $division->id }}">{{ $division->name }}</option>@endforeach</select></div><div class="em-group"><label class="em-label">Temporary Password</label><input class="em-control" type="password" name="password" minlength="6" required></div></div></div><div class="em-modal-foot"><button class="em-foot-btn" data-close type="button">Cancel</button><button class="em-foot-btn primary" type="submit">Add Employee</button></div></form></div></div>
 
-            <!--end: Datatable -->
-        </div>
-    </div>
-</div>
-<!--end content-->
+<div id="importEmployeeModal" class="em-modal"><div class="em-dialog import-dialog"><div class="em-modal-head"><div><h2 class="em-modal-title">Import Employees</h2><p class="em-modal-sub">Upload a CSV or Excel file to add employee records in bulk.</p></div><button class="em-close" data-close type="button">&times;</button></div><form action="{{ route('employeeimport-excel') }}" method="POST" enctype="multipart/form-data">@csrf<div class="em-body"><div class="import-grid"><div><label class="drop-zone" for="employeeImport"><span><span class="drop-icon">UPLOAD</span><span class="drop-title">Click to upload or drag and drop CSV or Excel file</span><span class="drop-copy">Supported formats: .csv, .xls, .xlsx</span><span class="browse-btn">Select File</span><input id="employeeImport" type="file" name="import" accept=".csv,.xls,.xlsx" required hidden></span></label><div id="selectedFile" class="template-row">No file selected</div><div class="template-row"><span>Standard Import Template</span><a href="{{ asset('download/template-employee.xlsx') }}" download>Download Template</a></div></div><aside class="import-tips"><h3>Importing Tips</h3><ul><li>The first row must contain column headers.</li><li>Required fields: Name, Email, Division and Password.</li><li>Ensure employee emails are unique.</li><li>Maximum file size depends on server upload settings.</li></ul></aside></div></div><div class="em-modal-foot"><button class="em-foot-btn" data-close type="button">Cancel</button><button class="em-foot-btn primary" type="submit">Process Import</button></div></form></div></div>
 @endsection
 @push('script-js')
-<script>
-$(document).ready(function(){
-    var datatable1 = $("#employee-table").DataTable({
-        drawCallback:function(){$(".dataTables_paginate > .pagination").addClass("pagination-rounded")},
-        responsive:true,
-        "bFilter": true,
-        bStateSave: true,
-        paging:true,
-        select:true,
-        serverSide:true,
-        "bInfo" : false,
-        ajax:{
-            url:'{{ route('employee.ajax') }}',
-            type:'post',
-            data:{"_token": "{{ csrf_token() }}"},
-        },
-        columns:[
-            { data:'name'},
-            { data:'email'},
-            { data:'divisi'},
-            { data:'actions'},
-        ],
-    });
-
-
-    /* javascript begin flash message */
-        setTimeout(function(){
-            $('.float-alert').addClass('active');
-        },100)
-        setTimeout(function(){
-            $('.float-alert').removeClass('active');
-        },2000)
-        setTimeout(function(){
-            $('.float-alert').addClass('d-none');
-        },2100)
-    /* javascript end flash message */
-});
-
-/* begin form edit */
-function editModal(id){
-    var id = $(id).data('id');
-    $('#employeeedit').modal('show');
-    $.get("employee/edit/"+id, function(data){
-        $('#employee-edit-id').val(data.id);
-        $('#name-edit').val(data.name);
-        $('#email-edit').val(data.email);
-        console.log(data);
-    });
-}
-/* end form edit */
-
-</script>
+<script>(function(){function open(id){document.getElementById(id).classList.add('open')}function close(m){m.classList.remove('open')}document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){open(this.dataset.open)})});document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){close(this.closest('.em-modal'))})});document.querySelectorAll('.em-modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)close(m)})});var search=document.getElementById('employeeSearch'),division=document.getElementById('employeeDivision');function filter(){var q=search.value.toLowerCase(),d=division.value;document.querySelectorAll('#employeeRows tr[data-search]').forEach(function(r){r.style.display=(!q||r.dataset.search.includes(q))&&(!d||r.dataset.division===d)?'':'none'})}search.addEventListener('input',filter);division.addEventListener('change',filter);document.getElementById('employeeImport').addEventListener('change',function(){document.getElementById('selectedFile').textContent=this.files[0]?this.files[0].name:'No file selected'})})();</script>
 @endpush

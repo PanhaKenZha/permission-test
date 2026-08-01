@@ -57,7 +57,7 @@ transition: right .5s ease;
 			</div>
 		</div>
 		<div class="kt-subheader__toolbar">
-			
+
 		</div>
 	</div>
 </div>
@@ -67,9 +67,7 @@ transition: right .5s ease;
     <div class="kt-portlet kt-portlet--mobile">
         <div class="kt-portlet__head kt-portlet__head--lg">
             <div class="kt-portlet__head-label">
-                <span class="kt-portlet__head-icon">
-                    <i class="kt-font-brand flaticon-earth-globe"></i>
-                </span>
+
                 <h3 class="kt-portlet__head-title">
                     Daftar Pengumuman
                 </h3>
@@ -78,16 +76,16 @@ transition: right .5s ease;
                 <div class="kt-portlet__head-toolbar">
                     <div class="kt-portlet__head-wrapper">
                         <div class="kt-portlet__head-actions">
-                      
-                          
+
+
                             <a href="javascript:;" data-toggle="modal" data-target="#announcementcreate" class="btn btn-brand btn-elevate btn-icon-sm">
                                 <i class="la la-plus"></i>
-                                Buat 
+                                Buat
                             </a>
                         </div>
                     </div>
                 </div>
-               
+
             </div>
         </div>
         <div class="kt-portlet__body">

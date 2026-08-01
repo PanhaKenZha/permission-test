@@ -27,6 +27,8 @@ Route::group(['middleware' => 'admin'], function () {
     Route::post('/selected-approve', 'DashboardController@selectedApprove')->name('selected.approve');
     Route::get('/approved/{id}', 'DashboardController@approve')->name('dashboard.approved');
     Route::get('/declined/{id}', 'DashboardController@decline')->name('dashboard.declined');
+    Route::get('/approval', 'DashboardController@approval')->name('approval');
+    Route::post('/approval/bulk-approve', 'DashboardController@bulkApprovePending')->name('approval.bulk-approve');
     Route::get('/counnewrecord', 'DashboardController@countrecord')->name('dashboard.countrecord');
     Route::get('/updatecount', 'DashboardController@updatecount')->name('dashboard.updatecount');
 
@@ -85,6 +87,7 @@ Route::group(['middleware' => 'admin'], function () {
 
     /* request ajax */
     Route::get('/log-history', 'RequestController@index')->name('request-permission');
+    Route::get('/log-history/export-csv', 'RequestController@exportCsv')->name('log-history.export-csv');
     Route::post('/request-permission/log/ajax', 'RequestController@logpermissionajax')->name('logpermissionajax');
     Route::get('/export-excel', 'RequestController@export')->name('export-excel');
 });

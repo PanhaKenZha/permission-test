@@ -6,3 +6,46 @@
 
 // Bootstrap
 @import '~bootstrap/scss/bootstrap';
+
+// Local replacements for the removed Metronic vendor bundles.
+@import '~datatables.net-bs4/css/dataTables.bootstrap4.css';
+@import '~select2/dist/css/select2.css';
+@import '~bootstrap-datepicker/dist/css/bootstrap-datepicker.css';
+@import '~bootstrap-icons/font/bootstrap-icons.css';
+
+// Map the old theme icon names to the single local Bootstrap Icons font.
+.la::before, .fa::before, [class^="flaticon"]::before, [class*=" flaticon"]::before {
+    display: inline-block;
+    font-family: "bootstrap-icons" !important;
+    font-style: normal;
+    font-weight: normal !important;
+    line-height: 1;
+    vertical-align: -.125em;
+}
+.la-plus::before { content: "\f64d"; }
+.la-minus::before { content: "\f2ea"; }
+.la-edit::before { content: "\f4ca"; }
+.la-close::before, .flaticon-close::before, .flaticon2-cross::before { content: "\f659"; }
+.la-angle-right::before { content: "\f285"; }
+.flaticon-delete::before { content: "\f78b"; }
+.flaticon-earth-globe::before { content: "\f3ef"; }
+.flaticon-home::before, .flaticon2-shelter::before { content: "\f425"; }
+.flaticon2-shield::before, .flaticon2-protected::before { content: "\f52f"; }
+.flaticon2-bell-alarm-symbol::before, .flaticon2-bell-2::before { content: "\f18a"; }
+.flaticon2-gear::before { content: "\f3e5"; }
+.flaticon2-user-outline-symbol::before { content: "\f4d7"; }
+.flaticon2-calendar-3::before { content: "\f214"; }
+.flaticon2-chat-1::before { content: "\f24a"; }
+.flaticon2-information::before { content: "\f431"; }
+.flaticon2-group::before { content: "\f4d0"; }
+.flaticon2-open-text-book::before { content: "\f194"; }
+.flaticon2-dashboard::before { content: "\f580"; }
+.flaticon2-link::before { content: "\f470"; }
+.flaticon2-photograph::before { content: "\f42a"; }
+.flaticon2-photo-camera::before { content: "\f220"; }
+.flaticon-stopwatch::before { content: "\f597"; }
+.flaticon2-telegram-logo::before { content: "\f6c0"; }
+.fa-check::before { content: "\f633"; }
+.fa-file-import::before { content: "\f358"; }
+.fa-file-export::before { content: "\f356"; }
+.fa-mug-hot::before { content: "\f7eb"; }

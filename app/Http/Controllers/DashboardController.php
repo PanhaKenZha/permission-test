@@ -11,13 +11,205 @@ use App\Announcement;
 use Auth;
 use App\Notification;
 use DB;
+use Carbon\Carbon;
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $array = array_map('intval',explode(',',Auth::user()->divisi_id));
-        $announ = Announcement::forDivisions($array)->latest('id')->first();
-        return view('dashboard.index', compact('announ'));
+        $userDivisions = array_values(array_filter(array_map('intval', explode(',', Auth::user()->divisi_id))));
+        $days = in_array((int) $request->input('days'), [7, 30, 90], true) ? (int) $request->input('days') : 30;
+        $startDate = now()->subDays($days - 1)->startOfDay();
+
+        $query = RequestPermission::query()
+            ->join('employees', 'request_permissions.employee_id', '=', 'employees.id')
+            ->join('permission_types', 'request_permissions.permission_type_id', '=', 'permission_types.id')
+            ->where('request_permissions.created_at', '>=', $startDate);
+
+        if (Auth::user()->role === 'head' && $userDivisions) {
+            $query->whereIn('request_permissions.divisi_id', $userDivisions);
+        }
+        if ($request->filled('division')) {
+            $query->where('request_permissions.divisi_id', (int) $request->input('division'));
+        }
+        if ($request->filled('result')) {
+            $result = $request->input('result');
+            if (in_array($result, ['On Time', 'Over Time'], true)) {
+                $query->where('request_permissions.status_permission', $result);
+            } else {
+                $query->where('request_permissions.status', $result);
+            }
+        }
+        if ($request->filled('q')) {
+            $search = '%' . $request->input('q') . '%';
+            $query->where(function ($query) use ($search) {
+                $query->where('employees.name', 'like', $search)
+                    ->orWhere('employees.email', 'like', $search)
+                    ->orWhere('permission_types.permission_type', 'like', $search);
+            });
+        }
+
+        $totalPermits = (clone $query)->count('request_permissions.id');
+        $activePermissions = (clone $query)->where('request_permissions.status', 'approve')
+            ->whereNull('request_permissions.status_permission')->count('request_permissions.id');
+        $completed = (clone $query)->whereNotNull('request_permissions.status_permission')->count('request_permissions.id');
+        $onTime = (clone $query)->where('request_permissions.status_permission', 'On Time')->count('request_permissions.id');
+        $overTime = (clone $query)->where('request_permissions.status_permission', 'Over Time')->count('request_permissions.id');
+        $onTimeRate = $completed ? round(($onTime / $completed) * 100, 1) : 0;
+        $overTimeRate = $completed ? round(($overTime / $completed) * 100, 1) : 0;
+
+        $trend = collect(range(6, 0))->map(function ($offset) use ($query) {
+            $date = Carbon::today()->subDays($offset);
+            return [
+                'label' => strtoupper($date->format('D')),
+                'value' => (clone $query)->whereDate('request_permissions.created_at', $date)->count('request_permissions.id'),
+            ];
+        });
+
+        $divisions = DB::table('divisi')->orderBy('name')->get();
+        $engagement = $divisions->take(5)->map(function ($division) use ($query) {
+            $employeeCount = DB::table('employees')->where('divisi_id', $division->id)->count();
+            $permitCount = (clone $query)->where('request_permissions.divisi_id', $division->id)->count('request_permissions.id');
+            return [
+                'name' => $division->name,
+                'short' => strtoupper(substr(preg_replace('/[^A-Za-z]/', '', $division->name), 0, 6)),
+                'value' => min(100, $employeeCount ? round(($permitCount / $employeeCount) * 100) : 0),
+                'permits' => $permitCount,
+            ];
+        });
+
+        $recentPermits = (clone $query)
+            ->select(
+                'request_permissions.id', 'request_permissions.status', 'request_permissions.status_permission',
+                'request_permissions.time_permission', 'request_permissions.created_at',
+                'employees.name as employee_name', 'employees.email as employee_email',
+                'permission_types.permission_type', 'permission_types.time'
+            )
+            ->orderByDesc('request_permissions.created_at')->limit(8)->get();
+
+        return view('dashboard.index', compact(
+            'days', 'divisions', 'totalPermits', 'activePermissions', 'onTimeRate', 'overTimeRate',
+            'trend', 'engagement', 'recentPermits'
+        ));
+    }
+
+    protected function approvalBaseQuery(Request $request)
+    {
+        $userDivisions = array_values(array_filter(array_map('intval', explode(',', Auth::user()->divisi_id))));
+
+        $query = RequestPermission::query()
+            ->join('employees', 'request_permissions.employee_id', '=', 'employees.id')
+            ->join('permission_types', 'request_permissions.permission_type_id', '=', 'permission_types.id');
+
+        if (Auth::user()->role === 'head' && $userDivisions) {
+            $query->whereIn('request_permissions.divisi_id', $userDivisions);
+        }
+        if ($request->filled('division')) {
+            $query->where('request_permissions.divisi_id', (int) $request->input('division'));
+        }
+        if ($request->filled('q')) {
+            $search = '%' . $request->input('q') . '%';
+            $query->where(function ($query) use ($search) {
+                $query->where('employees.name', 'like', $search)
+                    ->orWhere('permission_types.permission_type', 'like', $search);
+            });
+        }
+
+        return $query;
+    }
+
+    public function approval(Request $request)
+    {
+        $tabStatusMap = ['pending' => 'Request', 'approved' => 'approve', 'rejected' => 'decline'];
+        $tab = array_key_exists($request->input('tab'), $tabStatusMap) ? $request->input('tab') : 'pending';
+
+        $counts = [
+            'pending' => (clone $this->approvalBaseQuery($request))->where('request_permissions.status', 'Request')->count(),
+            'approved' => (clone $this->approvalBaseQuery($request))->where('request_permissions.status', 'approve')->count(),
+            'rejected' => (clone $this->approvalBaseQuery($request))->where('request_permissions.status', 'decline')->count(),
+        ];
+
+        $requests = (clone $this->approvalBaseQuery($request))
+            ->where('request_permissions.status', $tabStatusMap[$tab])
+            ->select(
+                'request_permissions.id', 'request_permissions.status', 'request_permissions.divisi_id',
+                'request_permissions.created_at', 'request_permissions.updated_at',
+                'employees.name as employee_name', 'employees.email as employee_email',
+                'permission_types.permission_type'
+            )
+            ->orderByDesc('request_permissions.created_at')
+            ->paginate(4)
+            ->withQueryString();
+
+        $divisions = DB::table('divisi')->orderBy('name')->get();
+        $divisionNames = $divisions->pluck('name', 'id');
+
+        $pendingQuery = (clone $this->approvalBaseQuery($request))->where('request_permissions.status', 'Request');
+        $pendingVolume = (clone $pendingQuery)->count();
+        $pendingDeptCount = (clone $pendingQuery)->distinct('request_permissions.divisi_id')->count('request_permissions.divisi_id');
+
+        $currentPeriodStart = now()->subDays(30);
+        $previousPeriodStart = now()->subDays(60);
+
+        $currentActed = (clone $this->approvalBaseQuery($request))
+            ->whereIn('request_permissions.status', ['approve', 'decline'])
+            ->where('request_permissions.updated_at', '>=', $currentPeriodStart)
+            ->get(['request_permissions.status', 'request_permissions.created_at', 'request_permissions.updated_at']);
+        $previousActed = (clone $this->approvalBaseQuery($request))
+            ->whereIn('request_permissions.status', ['approve', 'decline'])
+            ->whereBetween('request_permissions.updated_at', [$previousPeriodStart, $currentPeriodStart])
+            ->get(['request_permissions.status', 'request_permissions.created_at', 'request_permissions.updated_at']);
+
+        $avgResponseHours = $currentActed->count()
+            ? round($currentActed->avg(fn ($row) => Carbon::parse($row->created_at)->diffInMinutes(Carbon::parse($row->updated_at))) / 60, 1)
+            : 0;
+        $avgResponseHoursPrev = $previousActed->count()
+            ? $previousActed->avg(fn ($row) => Carbon::parse($row->created_at)->diffInMinutes(Carbon::parse($row->updated_at))) / 60
+            : null;
+        $avgResponseChangePct = ($avgResponseHoursPrev && $avgResponseHours)
+            ? round((($avgResponseHours - $avgResponseHoursPrev) / $avgResponseHoursPrev) * 100)
+            : null;
+
+        $approvalRate = $currentActed->count()
+            ? round($currentActed->where('status', 'approve')->count() / $currentActed->count() * 100)
+            : 0;
+        $approvalRatePrev = $previousActed->count()
+            ? round($previousActed->where('status', 'approve')->count() / $previousActed->count() * 100)
+            : null;
+        $approvalRateChange = $approvalRatePrev !== null ? $approvalRate - $approvalRatePrev : null;
+
+        return view('approval.index', compact(
+            'tab', 'counts', 'requests', 'divisions', 'divisionNames',
+            'avgResponseHours', 'avgResponseChangePct', 'approvalRate', 'approvalRateChange',
+            'pendingVolume', 'pendingDeptCount'
+        ));
+    }
+
+    public function bulkApprovePending(Request $request)
+    {
+        $pending = (clone $this->approvalBaseQuery($request))
+            ->where('request_permissions.status', 'Request')
+            ->select('request_permissions.id')
+            ->get();
+
+        foreach ($pending as $row) {
+            $this->applyApproval($row->id);
+        }
+
+        return redirect()->route('approval', ['tab' => 'pending'] + $request->only('division', 'q'))
+            ->with('status', $pending->count() . ' request(s) approved.');
+    }
+
+    protected function applyApproval($id)
+    {
+        $permission = RequestPermission::find($id);
+        $permission->time_permission = date('Y-m-d H:i:s');
+        $permission->status = "approve";
+        $permission->cek_employee = 1;
+        $permission->head_employee_id = Auth::user()->id;
+        $permission->save();
+        $permissionType = PermissionType::select('point', 'permission_type', 'time')->where('id', $permission->permission_type_id)->first();
+        event(new IjinEmployeeEvent($name = "izin", $description = Auth::user()->name . " Menyetujui Pengajuan Izin " . $permissionType->permission_type . " Anda", $read_at = 2, $employee_id = $permission->employee_id, $divisi_ida = $permission->divisi_id, $created_todaya = date('Y-m-d')));
+        event(new EmployeeEvent());
     }
 
     public function requestPermissionAjax(request $request){
@@ -171,18 +363,10 @@ class DashboardController extends Controller
     }
 
     public function approve($id){
-        $permission =  RequestPermission::find($id);
-        $permission->time_permission = date('Y-m-d H:i:s');
-        $permission->status = "approve";
-        $permission->cek_employee = 1;
-        $permission->head_employee_id = Auth::user()->id;
-        $permission->save();
-        $permissionType = PermissionType::select('point','permission_type','time')->where('id',$permission->permission_type_id)->first(); 
-        event(new IjinEmployeeEvent($name="izin", $description=Auth::user()->name." Menyetujui Pengajuan Izin ".$permissionType->permission_type." Anda", $read_at = 2, $employee_id = $permission->employee_id, $divisi_ida = $permission->divisi_id,  $created_todaya = date('Y-m-d')));
-        event(new EmployeeEvent());
-        
+        $this->applyApproval($id);
+        return redirect()->back()->with('status', 'Request approved.');
     }
-    
+
     public function decline($id){
         $permission =  RequestPermission::find($id);
         $permission->time_permission = NUll;
@@ -193,10 +377,10 @@ class DashboardController extends Controller
         $permission->head_employee_id = Auth::user()->id;
         $permission->save();
         
-        $permissionType = PermissionType::select('point','permission_type','time')->where('id',$permission->permission_type_id)->first(); 
+        $permissionType = PermissionType::select('point','permission_type','time')->where('id',$permission->permission_type_id)->first();
         event(new IjinEmployeeEvent($name="izin", $description=Auth::user()->name." Menolak Pengajuan Izin ".$permissionType->permission_type." Anda ", $read_at = 2, $employee_id = $permission->employee_id, $divisi_ida = $permission->divisi_id,  $created_todaya = date('Y-m-d')));
         event(new EmployeeEvent());
-        
+        return redirect()->back()->with('status', 'Request rejected.');
     }
 
     public function countrecord(){

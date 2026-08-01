@@ -5,8 +5,7 @@
 <div class="kt-login__container">
     <div class="kt-login__logo">
         <a href="#">
-            {{-- <img alt="Logo" src="{{asset('demo8/assets/media/demos/demo8/click-logo.webp')}}" width="85%" /> --}}
-            <img alt="Logo" src="https://placehold.co/1772x469" width="85%" />
+            <img alt="Caltech Permission Staff" src="{{ asset('images/caltechlogo.png') }}" width="85%" />
         </a>
     </div>
     <form method="POST" class="kt-form" action="{{ route('login') }}">

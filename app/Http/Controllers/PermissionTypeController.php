@@ -90,8 +90,9 @@ class PermissionTypeController extends Controller
 
     public function store(request $request){
         $validator = Validator::make($request->all(),[
-            'permission_type' => 'required',
-            'time' => 'required',
+            'permission_type' => 'required|string|max:255',
+            'time' => 'required|integer|min:1',
+            'point' => 'nullable|integer|min:0',
             'divisi_id' => 'required|array|min:1',
             'divisi_id.*' => 'distinct'
         ]);
@@ -108,7 +109,7 @@ class PermissionTypeController extends Controller
                     $permissionType->permission_type = $request->permission_type;
                     $permissionType->time = $request->time;
                     $permissionType->divisi_id = $divisionId;
-                    $permissionType->point = $request->point;
+                    $permissionType->point = (int) $request->input('point', 0);
                     $permissionType->save();
                 }
             });
@@ -126,8 +127,9 @@ class PermissionTypeController extends Controller
 
     public function update(request $request){
         $validator = Validator::make($request->all(),[
-            'permission_type' => 'required',
-            'time' => 'required',
+            'permission_type' => 'required|string|max:255',
+            'time' => 'required|integer|min:1',
+            'point' => 'nullable|integer|min:0',
             'divisi_id' => 'required|integer|exists:divisi,id',
         ]);
 
@@ -154,7 +156,7 @@ class PermissionTypeController extends Controller
 
             $permissionType->permission_type = $request->permission_type;
             $permissionType->time = $request->time;
-            $permissionType->point = $request->point;
+            $permissionType->point = (int) $request->input('point', 0);
             $permissionType->divisi_id = $divisionId;
             $permissionType->save();
             return redirect()->back()->with(['success' => 'Permission Type Success Updated !']);
@@ -164,6 +166,9 @@ class PermissionTypeController extends Controller
 
     public function destroy($id){
         $PermissionType = PermissionType::find($id);
+        if (!$PermissionType) {
+            return redirect()->back()->with(['error' => 'Permission Type not found.']);
+        }
         $PermissionType->delete();
         return redirect()->back()->with(['success'=>'Permission Type Success Destroy !']);
     }

@@ -1,187 +1,31 @@
-@extends('layouts.base',[
-    'pages'=>'permission-type',
-])
-@section('modal')
-@include('permission-type.create')
-@include('permission-type.edit')
-@endsection
+@extends('layouts.base', ['pages' => 'permission-type'])
 @section('css-stack')
 <style>
-/* begin flash message */
-.float-alert{
-position: absolute;
-top: 70px;
-right: -270px;
-width: 250px;
-color: #fff;
-padding: 10px 15px 10px 20px;
-z-index: 99;
-border-radius: 10px;
-transition: right .5s ease;
-}
-.float-alert i{
-    font-size: 20px;
-}
-.float-alert span{
-    font-size: 18px;
-}
-.float-alert.active{
-    right: 10px;
-     transition: right .5s ease;
-}
-/* end flash message */
+.pt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:20px}.pt-title{margin:0;color:#1e293b;font-size:23px;font-weight:700}.pt-subtitle{margin:4px 0 0;color:#64748b;font-size:12px}.pt-create{display:inline-flex;height:38px;align-items:center;gap:7px;border:0;border-radius:8px;background:#0ea5e9;padding:0 16px;color:#fff;font-size:11px;font-weight:600}.pt-panel{overflow:hidden;border:1px solid #d8e0ea;border-radius:12px;background:#fff}.pt-toolbar{display:flex;align-items:center;gap:10px;padding:13px}.pt-search{position:relative;flex:1}.pt-search svg{position:absolute;left:13px;top:11px;width:16px;color:#64748b}.pt-input,.pt-filter{height:38px;border:1px solid #d8e0ea;border-radius:8px;background:#f8fafc;color:#475569;font-size:10px;outline:0}.pt-input{width:100%;padding:0 12px 0 39px}.pt-filter{padding:0 30px 0 11px}.pt-table-wrap{overflow-x:auto}.pt-table{width:100%;min-width:760px;border-collapse:collapse}.pt-table th{padding:12px 16px;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;color:#64748b;font-size:8px;text-align:left;text-transform:uppercase}.pt-table td{padding:14px 16px;border-bottom:1px solid #edf1f5;color:#475569;font-size:10px}.pt-table tr:last-child td{border-bottom:0}.pt-name{font-weight:700}.pt-tag{display:inline-flex;margin:2px;border-radius:999px;background:#eaf4ff;padding:3px 8px;color:#0284c7;font-size:8px}.pt-status{display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:#dcfce7;padding:4px 9px;color:#059669;font-size:8px}.pt-status:before{content:'';width:5px;height:5px;border-radius:50%;background:#10b981}.pt-actions{display:flex;gap:6px}.pt-icon{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border:1px solid #d8e0ea;border-radius:8px;background:#fff;color:#475569;text-decoration:none!important}.pt-icon svg{width:14px;height:14px}.pt-icon:hover{background:#f8fafc;color:#2563eb}.pt-icon.danger:hover{background:#fef2f2;color:#dc2626;border-color:#fca5a5}.pt-empty{padding:35px!important;color:#94a3b8!important;text-align:center}.pt-footer{display:flex;justify-content:space-between;padding:13px 16px;color:#94a3b8;font-size:9px}
+.pt-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,23,.72)}.pt-modal.open{display:flex}.pt-dialog{width:100%;max-width:610px;border:1px solid #334155;border-radius:10px;background:#0f2748;color:#dbeafe;box-shadow:0 25px 70px rgba(0,0,0,.45)}.pt-modal-head{display:flex;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #29415f}.pt-modal-title{margin:0;font-size:15px}.pt-modal-sub{margin:3px 0 0;color:#94a3b8;font-size:9px}.pt-close{border:0;background:transparent;color:#94a3b8;font-size:19px}.pt-body{padding:18px 20px}.pt-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pt-form-group.full{grid-column:1/-1}.pt-label{display:block;margin-bottom:6px;color:#a9bad0;font-size:8px;font-weight:700;text-transform:uppercase}.pt-control{width:100%;height:37px;border:1px solid #34506f;border-radius:6px;background:#102e52;padding:0 11px;color:#e2e8f0;font-size:10px;outline:0}.pt-control:focus{border-color:#0ea5e9}.division-checks{display:flex;flex-wrap:wrap;gap:8px}.division-option{display:flex;align-items:center;gap:6px;border:1px solid #34506f;border-radius:6px;background:#102e52;padding:8px 10px;color:#cbd5e1;font-size:9px}.pt-switch-row{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #29415f;padding-top:14px}.pt-switch-copy strong{display:block;font-size:10px}.pt-switch-copy span{color:#94a3b8;font-size:8px}.pt-switch{position:relative;width:34px;height:19px}.pt-switch input{display:none}.pt-switch span{position:absolute;inset:0;border-radius:20px;background:#475569}.pt-switch span:after{content:'';position:absolute;top:3px;left:3px;width:13px;height:13px;border-radius:50%;background:#fff;transition:.2s}.pt-switch input:checked+span{background:#0ea5e9}.pt-switch input:checked+span:after{transform:translateX(15px)}.pt-modal-foot{display:flex;justify-content:flex-end;gap:9px;padding:14px 20px;border-top:1px solid #29415f}.pt-btn{height:34px;border:1px solid #3d5876;border-radius:6px;background:#173657;padding:0 15px;color:#dbeafe;font-size:9px}.pt-btn.primary{border-color:#0ea5e9;background:#0ea5e9;color:#fff}
+.pt-alert{margin-bottom:15px;border-radius:8px;padding:11px 14px;font-size:11px}.pt-alert.success{background:#dcfce7;color:#047857}.pt-alert.error{background:#fee2e2;color:#b91c1c}html.dark .pt-title{color:#f1f5f9}html.dark .pt-panel{border-color:#334155;background:#1e293b}html.dark .pt-input,html.dark .pt-filter{border-color:#475569;background:#0f172a;color:#cbd5e1}html.dark .pt-table th,html.dark .pt-table td{border-color:#334155;color:#cbd5e1}html.dark .pt-icon{background:#0f172a;border-color:#475569;color:#cbd5e1}@media(max-width:650px){.pt-head,.pt-toolbar{align-items:stretch;flex-direction:column}.pt-form-grid{grid-template-columns:1fr}.pt-form-group.full{grid-column:auto}}
 </style>
-<!-- begin flash message-->
-@if(session()->has('success'))
-<div class="bg-success float-alert">
-	<i class="flaticon2-shield text-white"></i><span>&nbsp;Success</span>
-	<p class="mt-2">{{session()->get('success')}}</p>
-</div>
-@endif
-@if(session()->has('error'))
-<div class="bg-danger float-alert">
-	<i class="flaticon2-shield text-white"></i><span>&nbsp;Error</span>
-	<p class="mt-2">{{session()->get('error')}}</p>
-</div>
-@endif
-<!-- end flash message-->
 @endsection
 @section('content')
-<!-- begin:: Subheader -->
-<div class="kt-subheader   kt-grid__item" id="kt_subheader">
-	<div class="kt-container  kt-container--fluid ">
-		<div class="kt-subheader__main">
-			<h3 class="kt-subheader__title">Jenis Izin</h3>
-			<span class="kt-subheader__separator kt-hidden"></span>
-			<div class="kt-subheader__breadcrumbs">
-				<a href="#" class="kt-subheader__breadcrumbs-home"><i class="flaticon-earth-globe"></i></a>
-			</div>
-		</div>
-		<div class="kt-subheader__toolbar">
-			<div class="kt-subheader__wrapper">
-				<a href="#" class="btn kt-subheader__btn-daterange" data-toggle="kt-tooltip" title="Select dashboard daterange" data-placement="left">
-					<span class="kt-subheader__btn-daterange-title">Today</span>&nbsp;
-					<span class="kt-subheader__btn-daterange-date">{{date('d F Y')}}</span>
-					<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" class="kt-svg-icon kt-svg-icon--sm">
-						<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-							<rect x="0" y="0" width="24" height="24" />
-							<path d="M4.875,20.75 C4.63541667,20.75 4.39583333,20.6541667 4.20416667,20.4625 L2.2875,18.5458333 C1.90416667,18.1625 1.90416667,17.5875 2.2875,17.2041667 C2.67083333,16.8208333 3.29375,16.8208333 3.62916667,17.2041667 L4.875,18.45 L8.0375,15.2875 C8.42083333,14.9041667 8.99583333,14.9041667 9.37916667,15.2875 C9.7625,15.6708333 9.7625,16.2458333 9.37916667,16.6291667 L5.54583333,20.4625 C5.35416667,20.6541667 5.11458333,20.75 4.875,20.75 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" />
-							<path d="M2,11.8650466 L2,6 C2,4.34314575 3.34314575,3 5,3 L19,3 C20.6568542,3 22,4.34314575 22,6 L22,15 C22,15.0032706 21.9999948,15.0065399 21.9999843,15.009808 L22.0249378,15 L22.0249378,19.5857864 C22.0249378,20.1380712 21.5772226,20.5857864 21.0249378,20.5857864 C20.7597213,20.5857864 20.5053674,20.4804296 20.317831,20.2928932 L18.0249378,18 L12.9835977,18 C12.7263047,14.0909841 9.47412135,11 5.5,11 C4.23590829,11 3.04485894,11.3127315 2,11.8650466 Z M6,7 C5.44771525,7 5,7.44771525 5,8 C5,8.55228475 5.44771525,9 6,9 L15,9 C15.5522847,9 16,8.55228475 16,8 C16,7.44771525 15.5522847,7 15,7 L6,7 Z" fill="#000000" />
-						</g>
-					</svg> 
-				</a>
-			</div>
-		</div>
-	</div>
+@php $divisions=DB::table('divisi')->orderBy('name')->get();$types=App\PermissionType::orderBy('permission_type')->get();$divisionNames=$divisions->pluck('name','id'); @endphp
+@if(session('success'))<div class="pt-alert success">{{ session('success') }}</div>@endif
+@if(session('error'))<div class="pt-alert error">{{ session('error') }}</div>@endif
+<div class="pt-head"><div><h1 class="pt-title">Permit Types</h1><p class="pt-subtitle">Configure permit durations, daily limits, and division availability.</p></div><button class="pt-create" type="button" data-open-modal="createPermitModal">+ Create Permit</button></div>
+<div class="pt-panel"><div class="pt-toolbar"><div class="pt-search"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="permitSearch" class="pt-input" type="search" placeholder="Search permit types..."></div><select id="divisionFilter" class="pt-filter"><option value="">All Divisions</option>@foreach($divisions as $division)<option value="{{ strtolower($division->name) }}">{{ $division->name }}</option>@endforeach</select><select id="statusFilter" class="pt-filter"><option value="">All Statuses</option><option value="active">Active</option></select></div>
+ <div class="pt-table-wrap"><table class="pt-table"><thead><tr><th>Permit Name</th><th>Duration</th><th>Daily Limit</th><th>Division Scope</th><th>Requires Approval</th><th>Status</th><th>Actions</th></tr></thead><tbody id="permitRows">
+ @forelse($types as $type)@php $ids=array_filter(array_map('intval',explode(',',$type->divisi_id)));$names=collect($ids)->map(fn($id)=>$divisionNames[$id]??null)->filter(); @endphp
+ <tr data-search="{{ strtolower($type->permission_type.' '.$names->implode(' ')) }}" data-division="{{ strtolower($names->implode(' ')) }}" data-status="active"><td class="pt-name">{{ $type->permission_type }}</td><td>{{ $type->time }} min</td><td>{{ $type->point ?: 'Unlimited' }}</td><td>@forelse($names as $name)<span class="pt-tag">{{ $name }}</span>@empty<span class="pt-tag">All</span>@endforelse</td><td>Automatic</td><td><span class="pt-status">Active</span></td><td><div class="pt-actions"><button type="button" class="pt-icon edit-permit" title="Edit" data-id="{{ $type->id }}" data-name="{{ $type->permission_type }}" data-time="{{ $type->time }}" data-point="{{ $type->point }}" data-division="{{ $ids[0]??'' }}"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M11 4H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-5M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><a class="pt-icon danger" href="{{ route('permission-type.destroy',$type->id) }}" title="Delete" onclick="return confirm('Delete this permit type?')"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4 7h16M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2m2 0v13a2 2 0 01-2 2H9a2 2 0 01-2-2V7h10z"/></svg></a></div></td></tr>
+ @empty<tr><td colspan="7" class="pt-empty">No permit types have been created.</td></tr>@endforelse
+ </tbody></table></div><div class="pt-footer"><span>Showing {{ $types->count() }} permit types</span><span>Updated {{ now()->format('M d, Y') }}</span></div>
 </div>
-<!-- end:: Subheader -->
-<!--content -->
-<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
-    <div class="kt-portlet kt-portlet--mobile">
-        <div class="kt-portlet__head kt-portlet__head--lg">
-            <div class="kt-portlet__head-label">
-                <span class="kt-portlet__head-icon">
-                    <i class="kt-font-brand flaticon-earth-globe"></i>
-                </span>
-                <h3 class="kt-portlet__head-title">
-                    Daftar Jenis Izin
-                </h3>
-            </div>
-            <div class="kt-portlet__head-toolbar">
-                <div class="kt-portlet__head-wrapper">
-                    <div class="kt-portlet__head-actions">
-                        <a href="javascript:;" data-toggle="modal" data-target="#createPermissionType" class="btn btn-brand btn-elevate btn-icon-sm">
-                            <i class="la la-plus"></i>
-                            Buat 
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        {{-- <a href="{{route('permissiontype')}}">button</a> --}}
-        <div class="kt-portlet__body">
 
-            <!--begin: Datatable -->
-            <div class="row">
-                <div class="col-lg-12">
-                    <table class="table table-striped- table-bordered table-hover table-checkable dataTable no-footer dtr-inline" id="permissiontype-table" >
-                        <thead>
-                            <tr role="row">
-                                <th>Jenis Izin</th>
-                                <th>Waktu (Menit)</th>
-                                <th>Limit</th>
-                                <th>Divisi</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td colspan="4"><center>Loading Data</center></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+<div id="createPermitModal" class="pt-modal" aria-hidden="true"><div class="pt-dialog"><div class="pt-modal-head"><div><h2 class="pt-modal-title">Create Permit Configuration</h2><p class="pt-modal-sub">Set the duration, limit, and divisions for this permit.</p></div><button class="pt-close" type="button" data-close-modal>&times;</button></div><form action="{{ route('permission-type.store') }}" method="POST">@csrf<div class="pt-body"><div class="pt-form-grid"><div class="pt-form-group full"><label class="pt-label">Permit Name</label><input class="pt-control" name="permission_type" required placeholder="e.g. Medical Appointment"></div><div class="pt-form-group"><label class="pt-label">Duration (Minutes)</label><input class="pt-control" type="number" min="1" name="time" value="15" required></div><div class="pt-form-group"><label class="pt-label">Daily Limit</label><input class="pt-control" type="number" min="0" name="point" value="1"><small class="pt-modal-sub">Use 0 for unlimited</small></div><div class="pt-form-group full"><label class="pt-label">Division Scope</label><div class="division-checks">@foreach($divisions as $division)<label class="division-option"><input type="checkbox" name="divisi_id[]" value="{{ $division->id }}"> {{ $division->name }}</label>@endforeach</div></div><div class="pt-form-group full pt-switch-row"><div class="pt-switch-copy"><strong>Active Permit</strong><span>Available to employees in selected divisions</span></div><label class="pt-switch"><input type="checkbox" checked disabled><span></span></label></div></div></div><div class="pt-modal-foot"><button class="pt-btn" type="button" data-close-modal>Cancel</button><button class="pt-btn primary" type="submit">Create Permit</button></div></form></div></div>
 
-            <!--end: Datatable -->
-        </div>
-    </div>
-</div>
-<!--end content-->
+<div id="editPermitModal" class="pt-modal" aria-hidden="true"><div class="pt-dialog"><div class="pt-modal-head"><div><h2 class="pt-modal-title">Edit Permit Configuration</h2><p class="pt-modal-sub">Update permit rules and division availability.</p></div><button class="pt-close" type="button" data-close-modal>&times;</button></div><form action="{{ route('permission-type.update') }}" method="POST">@csrf<input id="editId" type="hidden" name="id"><div class="pt-body"><div class="pt-form-grid"><div class="pt-form-group full"><label class="pt-label">Permit Name</label><input id="editName" class="pt-control" name="permission_type" required></div><div class="pt-form-group"><label class="pt-label">Duration (Minutes)</label><input id="editTime" class="pt-control" type="number" min="1" name="time" required></div><div class="pt-form-group"><label class="pt-label">Daily Limit</label><input id="editPoint" class="pt-control" type="number" min="0" name="point"></div><div class="pt-form-group full"><label class="pt-label">Division Scope</label><select id="editDivision" class="pt-control" name="divisi_id" required><option value="">Select division</option>@foreach($divisions as $division)<option value="{{ $division->id }}">{{ $division->name }}</option>@endforeach</select></div><div class="pt-form-group full pt-switch-row"><div class="pt-switch-copy"><strong>Active Permit</strong><span>Available to employees in the selected division</span></div><label class="pt-switch"><input type="checkbox" checked disabled><span></span></label></div></div></div><div class="pt-modal-foot"><button class="pt-btn" type="button" data-close-modal>Cancel</button><button class="pt-btn primary" type="submit">Save Changes</button></div></form></div></div>
 @endsection
 @push('script-js')
 <script>
-$(document).ready(function(){
-    var datatable1 = $("#permissiontype-table").DataTable({
-        drawCallback:function(){$(".dataTables_paginate > .pagination").addClass("pagination-rounded")},
-        responsive:true,
-        "bFilter": true,
-        bStateSave: true,
-        paging:true,
-        select:true,
-        serverSide:true,
-        "bInfo" : false,
-        
-        ajax:{
-            url:'{{ route('permissiontype.ajax') }}',
-            type:'post',
-            data:{"_token": "{{ csrf_token() }}"},
-        },
-        columns:[
-            { data:'permission_type'},
-            { data:'time'},
-            { data:'point'},
-            { data:'divisi'},
-            { data:'actions'},
-        ],
-    });
-    /* javascript begin flash message */
-        setTimeout(function(){
-            $('.float-alert').addClass('active');
-        },100)
-        setTimeout(function(){
-            $('.float-alert').removeClass('active');
-        },2000)
-        setTimeout(function(){
-            $('.float-alert').addClass('d-none');
-        },2100)
-    /* javascript end flash message */
-});
-
-
-/* begin form edit */
-function editModal(id){
-    var id = $(id).data('id');
-    $('#createPermissionTypeEdit').modal('show');
-    $.get("permission-type/edit/"+id, function(data){
-        $('#permission_type_id').val(data.id);
-        $('#type_permission-edit').val(data.permission_type);
-        $('#time-edit').val(data.time);
-        $('#point-edit').val(data.point);
-        console.log(data);
-    });
-}
-/* end form edit */
-
+(function(){function open(id){var modal=document.getElementById(id);modal.classList.add('open');modal.setAttribute('aria-hidden','false')}function close(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}document.querySelectorAll('[data-open-modal]').forEach(function(button){button.addEventListener('click',function(){open(this.dataset.openModal)})});document.querySelectorAll('[data-close-modal]').forEach(function(button){button.addEventListener('click',function(){close(this.closest('.pt-modal'))})});document.querySelectorAll('.pt-modal').forEach(function(modal){modal.addEventListener('click',function(e){if(e.target===modal)close(modal)})});document.querySelectorAll('.edit-permit').forEach(function(button){button.addEventListener('click',function(){document.getElementById('editId').value=this.dataset.id;document.getElementById('editName').value=this.dataset.name;document.getElementById('editTime').value=this.dataset.time;document.getElementById('editPoint').value=this.dataset.point;document.getElementById('editDivision').value=this.dataset.division;open('editPermitModal')})});var search=document.getElementById('permitSearch'),division=document.getElementById('divisionFilter'),status=document.getElementById('statusFilter');function filter(){var q=search.value.toLowerCase(),d=division.value,s=status.value;document.querySelectorAll('#permitRows tr[data-search]').forEach(function(row){row.style.display=(!q||row.dataset.search.includes(q))&&(!d||row.dataset.division.includes(d))&&(!s||row.dataset.status===s)?'':'none'})}search.addEventListener('input',filter);division.addEventListener('change',filter);status.addEventListener('change',filter)})();
 </script>
 @endpush
+

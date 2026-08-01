@@ -1,132 +1,23 @@
-@extends('layouts.base',[
-    'pages'=>'employee',
-])
+@extends('layouts.base', ['pages' => 'employee'])
 @section('css-stack')
+<script>document.documentElement.classList.add('dark')</script>
 <style>
-/* begin flash message */
-.float-alert{
-position: absolute;
-top: 70px;
-right: -270px;
-width: 250px;
-color: #fff;
-padding: 10px 15px 10px 20px;
-z-index: 99;
-border-radius: 10px;
-transition: right .5s ease;
-}
-.float-alert i{
-    font-size: 20px;
-}
-.float-alert span{
-    font-size: 18px;
-}
-.float-alert.active{
-    right: 10px;
-     transition: right .5s ease;
-}
-/* end flash message */
+.admin-main,.admin-page{}.admin-page{padding:18px 28px!important}.admin-topbar{height:58px!important;background:#09203d!important;border-color:#183653!important}.admin-footer{display:none}.ep-crumb{margin-bottom:13px;color:#7890a9;font-size:7px}.ep-crumb a{color:#38bdf8}.ep-hero{display:flex;align-items:center;gap:14px;margin-bottom:14px}.ep-avatar{display:grid;width:64px;height:64px;place-items:center;border:3px solid #173f60;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-size:18px;font-weight:700}.ep-main{flex:1}.ep-name{display:flex;align-items:center;gap:7px;margin:0;color:#f1f5f9;font-size:19px;font-weight:700}.ep-active{border:1px solid #087e68;border-radius:999px;background:#073d3b;padding:3px 7px;color:#34d399;font-size:6px}.ep-role{margin:4px 0 0;color:#b2c2d3;font-size:8px}.ep-meta{margin-top:4px;color:#7890a9;font-size:7px}.ep-actions{display:flex;gap:7px}.ep-btn{height:30px;border:1px solid #31516f;border-radius:5px;background:#0d2a4a;padding:0 11px;color:#cbd5e1;font-size:7px}.ep-btn.primary{border-color:#0ea5e9;background:#0ea5e9;color:#fff}.ep-tabs{display:flex;gap:20px;margin-bottom:13px;border-bottom:1px solid #1e4162}.ep-tab{border:0;border-bottom:2px solid transparent;background:transparent;padding:8px 0;color:#7890a9;font-size:7px}.ep-tab.active{border-color:#0ea5e9;color:#38bdf8}.ep-grid{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:12px}.ep-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:11px}.ep-card{border:1px solid #1e4162;border-radius:7px;background:#0a2341}.ep-stat{padding:13px}.ep-stat-label{color:#7890a9;font-size:7px}.ep-stat-value{margin-top:7px;color:#f1f5f9;font-size:19px;font-weight:700}.ep-stat-change{float:right;color:#34d399;font-size:6px}.ep-card-head{display:flex;justify-content:space-between;padding:11px 13px;border-bottom:1px solid #1a3b59}.ep-card-title{margin:0;color:#e6eef7;font-size:9px;font-weight:700}.ep-edit{border:0;background:transparent;color:#38bdf8;font-size:7px}.ep-info{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}.ep-label{display:block;color:#71869d;font-size:6px;text-transform:uppercase}.ep-value{display:block;margin-top:3px;color:#c8d5e3;font-size:8px}.ep-side-card{padding:13px}.ep-side-title{margin:0 0 12px;color:#e6eef7;font-size:9px}.ep-contact{color:#9fb2c7;font-size:7px;line-height:1.8}.ep-contact strong{display:block;color:#f1f5f9;font-size:8px}.ep-form{display:none;padding:14px}.ep-form.open{display:block}.ep-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ep-group.full{grid-column:1/-1}.ep-control{width:100%;height:31px;border:1px solid #31516f;border-radius:4px;background:#0e2b4b;padding:0 9px;color:#e2e8f0;font-size:8px}.ep-form-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:10px}.ep-activity{margin-top:11px}.ep-activity-item{display:flex;gap:9px;padding:10px 13px;border-bottom:1px solid #173754;color:#9fb2c7;font-size:7px}.ep-activity-item:last-child{border:0}.ep-dot{width:7px;height:7px;margin-top:2px;border-radius:50%;background:#0ea5e9}@media(max-width:800px){.ep-grid{grid-template-columns:1fr}.ep-hero{align-items:flex-start;flex-wrap:wrap}.ep-actions{width:100%}}@media(max-width:560px){.ep-stats,.ep-info,.ep-fields{grid-template-columns:1fr}}
+.admin-page{padding:24px!important}.admin-topbar{height:80px!important}.admin-footer{display:block!important}html:not(.dark) .admin-main,html:not(.dark) .admin-page{background:#f4f6f9!important}html:not(.dark) .admin-topbar{background:#fff!important;border-color:#e2e8f0!important}html:not(.dark) .ep-name,html:not(.dark) .ep-stat-value,html:not(.dark) .ep-card-title,html:not(.dark) .ep-side-title,html:not(.dark) .ep-contact strong{color:#1e293b}html:not(.dark) .ep-role,html:not(.dark) .ep-value,html:not(.dark) .ep-contact{color:#475569}html:not(.dark) .ep-card{border-color:#d8e0ea;background:#fff}html:not(.dark) .ep-card-head,html:not(.dark) .ep-tabs,html:not(.dark) .ep-activity-item{border-color:#e2e8f0}html:not(.dark) .ep-btn{border-color:#cbd5e1;background:#fff;color:#475569}html:not(.dark) .ep-btn.primary{border-color:#0ea5e9;background:#0ea5e9;color:#fff}html:not(.dark) .ep-control{border-color:#d8e0ea;background:#f8fafc;color:#475569}
 </style>
-<!-- begin flash message-->
-@if(session()->has('success'))
-<div class="bg-success float-alert">
-	<i class="flaticon2-shield text-white"></i><span>&nbsp;Success</span>
-	<p class="mt-2">{{session()->get('success')}}</p>
-</div>
-@endif
-@if(session()->has('error'))
-<div class="bg-danger float-alert">
-	<i class="flaticon2-shield text-white"></i><span>&nbsp;Error</span>
-	<p class="mt-2">{{session()->get('error')}}</p>
-</div>
-@endif
-<!-- end flash message-->
+<style>
+.admin-page{padding:20px 28px!important}.admin-topbar{height:58px!important;background:#09203d!important;border-color:#183653!important}.admin-footer{display:none!important}.ep-card{border-color:#334155!important;background:#1e293b!important}.ep-control{height:31px!important;border-color:#284966!important;background:#0d2a4a!important;color:#c8d5e3!important}
+</style>
 @endsection
 @section('content')
-<!-- begin:: Subheader -->
-<div class="kt-subheader   kt-grid__item" id="kt_subheader">
-	<div class="kt-container  kt-container--fluid ">
-		<div class="kt-subheader__main">
-			<h3 class="kt-subheader__title">Karyawan</h3>
-			<span class="kt-subheader__separator kt-hidden"></span>
-			<div class="kt-subheader__breadcrumbs">
-				<a href="#" class="kt-subheader__breadcrumbs-home"><i class="flaticon-earth-globe"></i></a>
-			</div>
-		</div>
-		
-	</div>
-</div>
-<!-- end:: Subheader -->
-<!--content -->
-<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
-    <div class="kt-portlet kt-portlet--mobile">
-        <div class="kt-portlet__head kt-portlet__head--lg">
-            <div class="kt-portlet__head-label">
-                <span class="kt-portlet__head-icon">
-                    <i class="kt-font-brand flaticon-earth-globe"></i>
-                </span>
-                <h3 class="kt-portlet__head-title">
-                    Edit Karyawan 
-                </h3>
-            </div>
-            <div class="kt-portlet__head-toolbar">
-                <div class="kt-portlet__head-toolbar">
-                    <div class="kt-portlet__head-wrapper">
-                        <div class="kt-portlet__head-actions">
-                            <a href="{{route('employee')}}"  class="btn btn-brand btn-elevate btn-icon-sm">
-                                <i class="la la-minus"></i>
-                                Kembali 
-                            </a>
-                        </div>
-                    </div>
-                </div>
-               
-            </div>
-        </div>
-        <div class="kt-portlet__body">
-            <div class="row">
-                <div class="col-lg-12">
-                    <form action="{{route('employee.update')}}" method="POST" class="form" id="form-employee-edit">
-                        {{ csrf_field() }}
-                        <input type="hidden" name="id" value="{{$employee->id}}" id="employee-edit-id">
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <div class="form-group">
-                                    <label class="form-control-label" >Nama :</label>
-                                    <input type="text" name="name" value="{{$employee->name}}" class="form-control" id="name-edit">
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-control-label" >Email:</label>
-                                    <input type="text" name="email" class="form-control" value="{{$employee->email}}" id="email-edit">
-                                </div>
-                                <div class="form-group">
-                                    <label >Divisi:</label>
-                                    <select class="form-control" id="divisi_id" style="width:100%;" name="divisi_id">
-                                        <option value="">Select Divisi</option>
-                                      
-                                        @foreach(DB::table('divisi')->get() as $row)
-                                        <option @if($employee->divisi_id == $row->id) {{"selected"}} @endif value="{{ $row->id }}" >{{ $row->name}}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-control-label" >Password:</label>
-                                    <input type="password" name="password" class="form-control" id="password">
-                                </div>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-        <div class="kt-portlet__foot">
-            <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
-            <button type="submit" form="form-employee-edit" class="btn btn-primary">Ubah</button>
-        </div>
-    </div>
-</div>
-<!--end content-->
+@php $division=DB::table('divisi')->where('id',(int)$employee->divisi_id)->value('name')?:'-';$requests=App\RequestPermission::where('employee_id',$employee->id);$total=(clone $requests)->count();$onTime=(clone $requests)->where('status_permission','On Time')->count();$rate=$total?round($onTime/$total*100,1):0;$active=(clone $requests)->where('status','approve')->whereNull('status_permission')->count();$recent=(clone $requests)->join('permission_types','request_permissions.permission_type_id','=','permission_types.id')->select('request_permissions.*','permission_types.permission_type')->latest('request_permissions.created_at')->limit(4)->get(); @endphp
+<div class="ep-crumb"><a href="{{ route('employee') }}">Master Data</a> / Employees List / {{ $employee->name }}</div>
+<div class="ep-hero"><div class="ep-avatar">{{ strtoupper(substr($employee->name,0,2)) }}</div><div class="ep-main"><h1 class="ep-name">{{ $employee->name }} <span class="ep-active">ACTIVE</span></h1><p class="ep-role">{{ ucfirst($employee->role) }} Â· {{ $division }}</p><p class="ep-meta">Employee ID: EMP-{{ str_pad($employee->id,4,'0',STR_PAD_LEFT) }}</p></div><div class="ep-actions"><button id="editProfile" class="ep-btn" type="button">Edit Profile</button><a class="ep-btn primary" href="{{ route('log-history.export-csv',['q'=>$employee->name]) }}">Generate Report</a></div></div>
+<div class="ep-tabs"><button class="ep-tab active">Overview</button><button class="ep-tab">Permit History</button><button class="ep-tab">Activity Log</button><button id="settingsTab" class="ep-tab">Settings</button></div>
+@if(session('success'))<div style="margin-bottom:10px;color:#6ee7b7;font-size:8px">{{ session('success') }}</div>@endif
+<div class="ep-grid"><main><div class="ep-stats"><div class="ep-card ep-stat"><span class="ep-stat-label">Total Permits</span><div class="ep-stat-value">{{ $total }}</div></div><div class="ep-card ep-stat"><span class="ep-stat-label">On-Time %</span><span class="ep-stat-change">Real data</span><div class="ep-stat-value">{{ $rate }}%</div></div><div class="ep-card ep-stat"><span class="ep-stat-label">Active Permits</span><div class="ep-stat-value">{{ $active }}</div></div></div>
+<section class="ep-card"><div class="ep-card-head"><h2 class="ep-card-title">Personal Information</h2><button id="editInfo" class="ep-edit" type="button">Edit</button></div><div id="infoDisplay" class="ep-info"><div><span class="ep-label">Email Address</span><span class="ep-value">{{ $employee->email }}</span></div><div><span class="ep-label">Employee ID</span><span class="ep-value">EMP-{{ str_pad($employee->id,4,'0',STR_PAD_LEFT) }}</span></div><div><span class="ep-label">Division</span><span class="ep-value">{{ $division }}</span></div><div><span class="ep-label">Account Role</span><span class="ep-value">{{ ucfirst($employee->role) }}</span></div></div><form id="profileForm" class="ep-form" action="{{ route('employee.update') }}" method="POST">@csrf<input type="hidden" name="id" value="{{ $employee->id }}"><div class="ep-fields"><div><span class="ep-label">Full Name</span><input class="ep-control" name="name" value="{{ $employee->name }}" required></div><div><span class="ep-label">Email</span><input class="ep-control" type="email" name="email" value="{{ $employee->email }}" required></div><div><span class="ep-label">Division</span><select class="ep-control" name="divisi_id" required>@foreach(DB::table('divisi')->orderBy('name')->get() as $row)<option value="{{ $row->id }}" {{ (int)$employee->divisi_id===(int)$row->id?'selected':'' }}>{{ $row->name }}</option>@endforeach</select></div><div><span class="ep-label">New Password (optional)</span><input class="ep-control" type="password" name="password"></div></div><div class="ep-form-actions"><button id="cancelEdit" class="ep-btn" type="button">Cancel</button><button class="ep-btn primary" type="submit">Save Changes</button></div></form></section>
+<section class="ep-card ep-activity"><div class="ep-card-head"><h2 class="ep-card-title">Recent Activity</h2></div>@forelse($recent as $item)<div class="ep-activity-item"><span class="ep-dot"></span><span><strong style="color:#dbeafe">{{ $item->permission_type }}</strong><br>{{ optional($item->created_at)->format('M d, Y H:i') }} Â· {{ $item->status_permission ?: $item->status }}</span></div>@empty<div class="ep-activity-item">No permit activity.</div>@endforelse</section></main>
+<aside><section class="ep-card ep-side-card"><h2 class="ep-side-title">Employee Account</h2><div class="ep-contact"><span class="ep-label">Status</span><strong style="color:#34d399">Active</strong><br><span class="ep-label">Reports To</span><strong>{{ DB::table('users')->where('id',$employee->head_employee_id)->value('name') ?: 'Administrator' }}</strong><br><span class="ep-label">Member Since</span><strong>{{ optional($employee->created_at)->format('M d, Y') }}</strong></div></section></aside></div>
 @endsection
-@push('script-js')
-
-@endpush
+@push('script-js')<script>(function(){var form=document.getElementById('profileForm'),display=document.getElementById('infoDisplay');function edit(){form.classList.add('open');display.style.display='none'}function cancel(){form.classList.remove('open');display.style.display='grid'}document.getElementById('editProfile').addEventListener('click',edit);document.getElementById('editInfo').addEventListener('click',edit);document.getElementById('settingsTab').addEventListener('click',edit);document.getElementById('cancelEdit').addEventListener('click',cancel)})();</script>@endpush

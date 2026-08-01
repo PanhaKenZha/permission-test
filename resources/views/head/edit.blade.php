@@ -54,7 +54,7 @@ transition: right .5s ease;
 			</div>
 		</div>
 		<div class="kt-subheader__toolbar">
-			
+
 		</div>
 	</div>
 </div>
@@ -64,9 +64,7 @@ transition: right .5s ease;
     <div class="kt-portlet kt-portlet--mobile">
         <div class="kt-portlet__head kt-portlet__head--lg">
             <div class="kt-portlet__head-label">
-                <span class="kt-portlet__head-icon">
-                    <i class="kt-font-brand flaticon-earth-globe"></i>
-                </span>
+
                 <h3 class="kt-portlet__head-title">
                    Edit Head
                 </h3>
@@ -75,19 +73,19 @@ transition: right .5s ease;
                 <div class="kt-portlet__head-toolbar">
                     <div class="kt-portlet__head-wrapper">
                         <div class="kt-portlet__head-actions">
-                      
-                          
+
+
                             <a href="{{route('head')}}"  class="btn btn-brand btn-elevate btn-icon-sm">
                                 <i class="la la-minus"></i>
-                                Kembali 
+                                Kembali
                             </a>
                         </div>
                     </div>
                 </div>
-               
+
             </div>
         </div>
-  
+
         <div class="kt-portlet__body">
             <div class="row">
                 <div class="col-lg-12">
@@ -131,8 +129,8 @@ transition: right .5s ease;
                     </form>
                 </div>
             </div>
-            
-      
+
+
         </div>
         <div class="kt-portlet__foot">
             <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>

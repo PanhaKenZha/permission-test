@@ -25,6 +25,13 @@
             <!-- begin:: Header Topbar -->
             <div class="kt-header__topbar">
 
+                <div class="employee-nav-search-wrap">
+                    <form id="employeeNavSearchForm" class="employee-nav-search" role="search">
+                        <i class="bi bi-search"></i>
+                        <input id="employeeNavSearch" type="search" value="{{ request('q') }}" placeholder="Search my permits..." aria-label="Search employee permits">
+                    </form>
+                </div>
+
                 <!--begin: Notif -->
                 <div class="kt-header__topbar-item dropdown">
                     <div class="kt-header__topbar-wrapper" data-toggle="dropdown" data-offset="0px,10px" aria-expanded="false">
@@ -68,7 +75,7 @@
                     <div class="kt-header__topbar-wrapper" data-toggle="dropdown" data-offset="0px,10px">
                         <span class="kt-header__topbar-welcome kt-visible-desktop">Hi,</span>
                         <span class="kt-header__topbar-username kt-visible-desktop">{{Auth::guard('karyawan')->user()->name}}</span>
-                        <img alt="Pic" src="{{asset('demo8/assets/media/users/300_21.jpg')}}" />
+                        <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary text-white" style="width:38px;height:38px">{{ strtoupper(substr(Auth::guard('karyawan')->user()->name, 0, 1)) }}</span>
                         <span class="kt-header__topbar-icon kt-bg-brand kt-font-lg kt-font-bold kt-font-light kt-hidden">S</span>
                         <span class="kt-header__topbar-icon kt-hidden"><i class="flaticon2-user-outline-symbol"></i></span>
                     </div>
@@ -77,7 +84,7 @@
                         <!--begin: Head -->
                         <div class="kt-user-card kt-user-card--skin-light kt-notification-item-padding-x">
                             <div class="kt-user-card__avatar">
-                                <img class="kt-hidden-" alt="Pic" src="{{asset('demo8/assets/media/users/300_25.jpg')}}" />
+                                <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary text-white" style="width:48px;height:48px">{{ strtoupper(substr(Auth::guard('karyawan')->user()->name, 0, 1)) }}</span>
 
                                 <!--use below badge element instead the user avatar to display username's first letter(remove kt-hidden class to display it) -->
                                 <span class="kt-badge kt-badge--username kt-badge--unified-success kt-badge--lg kt-badge--rounded kt-badge--bold kt-hidden">S</span>

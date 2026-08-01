@@ -18,13 +18,23 @@ use App\Events\EmployeeEvent;
 class DashboardController extends Controller
 {
     public function index(){
-     
-        $array = array_map('intval',explode(',',Auth::guard('karyawan')->user()->divisi_id));
+        $currentEmployee = Auth::guard('karyawan')->user();
+        $array = array_map('intval',explode(',',$currentEmployee->divisi_id));
         $announ = Announcement::forDivisions($array)->latest('id')->first();
         $permissionType = PermissionType::whereIn('divisi_id',$array)->get();
-        $timer = RequestPermission::where('employee_id',Auth::guard('karyawan')->user()->id)->where('created_today',date('Y-m-d'))->where('cek_employee',0)->max('time_current');
-        $employee =  RequestPermission::where('employee_id',Auth::guard('karyawan')->user()->id)->where('created_today',date('Y-m-d'))->where('cek_employee',0)->first();
-        return view('side-employee.dashboard.index',compact('permissionType','timer','employee', 'announ'));
+        $employeeQuery = RequestPermission::where('employee_id',$currentEmployee->id);
+        $timer = (clone $employeeQuery)->where('created_today',date('Y-m-d'))->where('cek_employee',0)->max('time_current');
+        $employee = (clone $employeeQuery)->where('created_today',date('Y-m-d'))->where('cek_employee',0)->latest()->first();
+        $monthlyTotal = (clone $employeeQuery)->whereYear('created_at', now()->year)->whereMonth('created_at', now()->month)->count();
+        $approvedTotal = (clone $employeeQuery)->where('status', 'approve')->count();
+        $pendingTotal = (clone $employeeQuery)->where('status', 'Request')->count();
+        $history = (clone $employeeQuery)
+            ->join('permission_types', 'request_permissions.permission_type_id', '=', 'permission_types.id')
+            ->select('request_permissions.*', 'permission_types.permission_type', 'permission_types.time')
+            ->latest('request_permissions.created_at')->limit(5)->get();
+        return view('side-employee.dashboard.index',compact(
+            'permissionType','timer','employee','announ','monthlyTotal','approvedTotal','pendingTotal','history'
+        ));
     }
 
     /*public function runTimer(){

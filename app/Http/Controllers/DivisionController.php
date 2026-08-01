@@ -4,12 +4,40 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Division;
+use App\User;
 use Validator;
+use DB;
 
 class DivisionController extends Controller
 {
-    public function index(){
-        return view('divisi.index');
+    public function index(Request $request)
+    {
+        $statusFilter = in_array($request->input('status'), ['active', 'inactive'], true) ? $request->input('status') : 'all';
+
+        $query = Division::query()->with('head');
+        if ($statusFilter === 'active') {
+            $query->where('is_active', true);
+        } elseif ($statusFilter === 'inactive') {
+            $query->where('is_active', false);
+        }
+
+        $divisions = (clone $query)->orderBy('name')->paginate(4)->withQueryString();
+
+        $totalDivisions = Division::count();
+        $activeUnits = Division::where('is_active', true)->count();
+
+        $employeeCounts = DB::table('employees')->select('divisi_id', DB::raw('count(*) as total'))->groupBy('divisi_id')->pluck('total', 'divisi_id');
+        $totalWorkforce = array_sum($employeeCounts->toArray());
+        $largestDivisionId = $employeeCounts->sortDesc()->keys()->first();
+        $largestDivision = $largestDivisionId ? Division::find($largestDivisionId) : null;
+        $largestDivisionPct = ($largestDivision && $totalWorkforce) ? round(($employeeCounts[$largestDivisionId] / $totalWorkforce) * 100) : 0;
+
+        $heads = User::where('role', 'head')->orderBy('name')->get();
+
+        return view('divisi.index', compact(
+            'divisions', 'statusFilter', 'totalDivisions', 'activeUnits',
+            'largestDivision', 'largestDivisionPct', 'employeeCounts', 'heads'
+        ));
     }
 
     public function divisiAjax (request $request){
@@ -20,7 +48,7 @@ class DivisionController extends Controller
         $start  = $request->input('start');
         $order  = $column[$request->input('order.0.column')];
         $dir  = $request->input('order.0.dir');
-        
+
         $temp  = Division::select('id','name','id as actions');
         $total = $temp->count();
         $totalFiltered = $total;
@@ -61,47 +89,79 @@ class DivisionController extends Controller
         echo json_encode($json_data);
     }
 
-
-    public function store(request $request){
-        $validator = Validator::make($request->all(),[
-            'name' =>'required',
+    public function store(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:255|unique:divisi,name',
+            'head_user_id' => 'nullable|exists:users,id',
+            'description' => 'nullable|string',
         ]);
 
-        if($validator->fails()){
-            return redirect()->back()->with(['error'=>'Required Field!']);
-        }else{
-       
-            $divisi = new Division;
-            $divisi->name = $request->name;
-            $divisi->save();
-            return redirect()->back()->with(['success'=>'Divisi Success Created !']);
+        if ($validator->fails()) {
+            return redirect()->back()->withInput()->with(['error' => $validator->errors()->first()]);
         }
+
+        $divisi = new Division;
+        $divisi->name = $request->name;
+        $divisi->head_user_id = $request->head_user_id ?: null;
+        $divisi->description = $request->description;
+        $divisi->is_active = $request->boolean('is_active');
+        $divisi->save();
+
+        return redirect()->back()->with(['success' => 'Division created successfully.']);
     }
 
-    public function edit($id){
+    public function edit($id)
+    {
         $divisi = Division::find($id);
-        return response()->json($divisi);
-    }
+        $totalEmployees = DB::table('employees')->where('divisi_id', $id)->count();
+        $activePermits = DB::table('request_permissions')->where('divisi_id', $id)->where('status', 'approve')->whereNull('status_permission')->count();
 
-    public function update(request $request){
-        $validator = Validator::make($request->all(),[
-            'name' =>'required',
+        return response()->json([
+            'id' => $divisi->id,
+            'name' => $divisi->name,
+            'is_active' => (bool) $divisi->is_active,
+            'head_user_id' => $divisi->head_user_id,
+            'description' => $divisi->description,
+            'total_employees' => $totalEmployees,
+            'active_permits' => $activePermits,
         ]);
-        if($validator->fails()){
-            return redirect()->back()->with(['error'=>'Required Field!']);
-        }else{
-            $id = $request->input('id');
-            $divisi = Division::find($id);
-            $divisi->name  = $request->name;
-            $divisi->save();
-            return redirect()->back()->with(['success'=>'Divisi Success Updated !']);
-           
-        }
     }
 
-    public function destroy($id){
+    public function update(Request $request)
+    {
+        $id = $request->input('id');
+        $validator = Validator::make($request->all(), [
+            'id' => 'required|exists:divisi,id',
+            'name' => 'required|string|max:255|unique:divisi,name,' . $id,
+            'head_user_id' => 'nullable|exists:users,id',
+            'description' => 'nullable|string',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()->with(['error' => $validator->errors()->first()]);
+        }
+
+        $divisi = Division::find($id);
+        $divisi->name = $request->name;
+        $divisi->head_user_id = $request->head_user_id ?: null;
+        $divisi->description = $request->description;
+        $divisi->is_active = (bool) $request->input('is_active');
+        $divisi->save();
+
+        return redirect()->back()->with(['success' => 'Division updated successfully.']);
+    }
+
+    public function destroy($id)
+    {
+        $employeeCount = DB::table('employees')->where('divisi_id', $id)->count();
+        if ($employeeCount > 0) {
+            return redirect()->back()->with(['error' => 'Cannot delete a division that still has employees assigned to it.']);
+        }
+
         $divisi = Division::find($id);
         $divisi->delete();
-        return redirect()->back()->with(['success'=>'Divisi Success Destroy !']);
+
+        return redirect()->back()->with(['success' => 'Division deleted successfully.']);
     }
 }

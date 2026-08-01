@@ -1,178 +1,21 @@
-@extends('layouts.base',[
-    'pages'=>'head',
-])
-@section('modal')
-@include('head.create')
-@endsection
+@extends('layouts.base', ['pages' => 'head'])
 @section('css-stack')
+<script>document.documentElement.classList.add('dark')</script>
 <style>
-/* begin flash message */
-.float-alert{
-position: absolute;
-top: 70px;
-right: -270px;
-width: 250px;
-color: #fff;
-padding: 10px 15px 10px 20px;
-z-index: 99;
-border-radius: 10px;
-transition: right .5s ease;
-}
-.float-alert i{
-    font-size: 20px;
-}
-.float-alert span{
-    font-size: 18px;
-}
-.float-alert.active{
-    right: 10px;
-     transition: right .5s ease;
-}
-/* end flash message */
+:root{--hm-bg:#fff;--hm-panel:#fff;--hm-input:#f8fafc;--hm-border:#d8e0ea;--hm-line:#e2e8f0;--hm-text:#475569;--hm-title:#1e293b;--hm-muted:#64748b}html.dark{--hm-bg:#071a33;--hm-panel:#0a2341;--hm-input:#0d2a4a;--hm-border:#1e4162;--hm-line:#173754;--hm-text:#b7c7d8;--hm-title:#f1f5f9;--hm-muted:#7890a9}.hm-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:15px}.hm-title{margin:0;color:var(--hm-title);font-size:18px;font-weight:700}.hm-sub{margin:3px 0 0;color:var(--hm-muted);font-size:9px}.hm-actions{display:flex;gap:7px}.hm-btn{display:inline-flex;height:31px;align-items:center;border:1px solid var(--hm-border);border-radius:5px;background:var(--hm-input);padding:0 11px;color:var(--hm-text);font-size:8px}.hm-btn.primary{border-color:#0ea5e9;background:#0ea5e9;color:#fff}.hm-filter{display:flex;gap:8px;margin-bottom:10px}.hm-search{position:relative;flex:1}.hm-search svg{position:absolute;left:10px;top:9px;width:13px;color:var(--hm-muted)}.hm-control{width:100%;height:31px;border:1px solid var(--hm-border);border-radius:5px;background:var(--hm-input);padding:0 9px;color:var(--hm-text);font-size:8px;outline:0}.hm-search .hm-control{padding-left:31px}.hm-filter select{width:160px}.hm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.hm-stat,.hm-panel{border:1px solid var(--hm-border);border-radius:6px;background:var(--hm-panel)}.hm-stat{padding:10px 12px}.hm-stat span{color:var(--hm-muted);font-size:6px;text-transform:uppercase}.hm-stat strong{display:block;margin-top:4px;color:var(--hm-title);font-size:16px}.hm-panel{overflow:hidden}.hm-table-wrap{overflow-x:auto}.hm-table{width:100%;min-width:780px;border-collapse:collapse}.hm-table th{padding:9px 12px;border-bottom:1px solid var(--hm-border);color:var(--hm-muted);font-size:7px;text-align:left;text-transform:uppercase}.hm-table td{padding:9px 12px;border-bottom:1px solid var(--hm-line);color:var(--hm-text);font-size:8px}.hm-person{display:flex;align-items:center;gap:8px}.hm-avatar{display:grid;width:27px;height:27px;place-items:center;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-size:7px;font-weight:700}.hm-name{color:var(--hm-title);font-weight:700}.hm-email{color:var(--hm-muted);font-size:7px}.hm-tag{display:inline-flex;margin:1px;border:1px solid #375976;border-radius:999px;padding:3px 7px;color:#38bdf8;font-size:6px}.hm-role{display:inline-flex;border-radius:999px;background:#0b385b;padding:3px 8px;color:#38bdf8;font-size:6px}.hm-role.admin{background:#ede9fe;color:#7c3aed}.hm-status{color:#34d399;font-size:7px}.hm-icons{display:flex;gap:3px}.hm-icon{display:grid;width:23px;height:23px;place-items:center;border:0;background:transparent;color:var(--hm-muted);text-decoration:none!important}.hm-icon svg{width:11px}.hm-foot{padding:9px 12px;color:var(--hm-muted);font-size:7px}.hm-alert{margin-bottom:10px;border-radius:5px;padding:8px 11px;font-size:8px}.hm-alert.ok{background:#064e3b;color:#6ee7b7}.hm-alert.err{background:#541d2a;color:#fda4af}
+.hm-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(1,10,25,.78);backdrop-filter:blur(4px)}.hm-modal.open{display:flex}.hm-dialog{width:100%;max-width:600px;border:1px solid #315372;border-radius:8px;background:#0b2443;color:#dbeafe;box-shadow:0 25px 70px rgba(0,0,0,.55)}.hm-modal-head{display:flex;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #274766}.hm-modal-head h2{margin:0;font-size:12px}.hm-modal-head p{margin:2px 0 0;color:#8198b1;font-size:7px}.hm-close{border:0;background:transparent;color:#8298ad;font-size:17px}.hm-modal-grid{display:grid;grid-template-columns:1.45fr .75fr;gap:12px;padding:14px 16px}.hm-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hm-group.full{grid-column:1/-1}.hm-label{display:block;margin-bottom:5px;color:#9fb2c7;font-size:7px;text-transform:uppercase}.hm-modal .hm-control{border-color:#31516f;background:#0e2b4b;color:#e2e8f0}.hm-help{border:1px solid #31516f;border-radius:5px;background:#0d2a4a;padding:10px}.hm-help h3{margin:0 0 8px;color:#38bdf8;font-size:8px}.hm-help p,.hm-help li{color:#9fb2c7;font-size:7px;line-height:1.55}.hm-help ul{padding-left:13px}.hm-switch{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.hm-switch input{accent-color:#0ea5e9}.hm-modal-foot{display:flex;justify-content:flex-end;gap:7px;padding:10px 16px;border-top:1px solid #274766}@media(max-width:700px){.hm-stats{grid-template-columns:repeat(2,1fr)}.hm-head,.hm-filter{align-items:stretch;flex-direction:column}.hm-filter select{width:100%}.hm-modal-grid,.hm-form-grid{grid-template-columns:1fr}.hm-group.full{grid-column:auto}}
 </style>
-<!-- begin flash message-->
-@if(session()->has('success'))
-<div class="bg-success float-alert">
-	<i class="flaticon2-shield text-white"></i><span>&nbsp;Success</span>
-	<p class="mt-2">{{session()->get('success')}}</p>
-</div>
-@endif
-@if(session()->has('error'))
-<div class="bg-danger float-alert">
-	<i class="flaticon2-shield text-white"></i><span>&nbsp;Error</span>
-	<p class="mt-2">{{session()->get('error')}}</p>
-</div>
-@endif
-<!-- end flash message-->
+<style>
+.admin-page{padding:20px 28px!important}.admin-topbar{height:58px!important;background:#09203d!important;border-color:#183653!important}.admin-footer{display:none!important}.hm-panel,.hm-stat{border-color:#334155!important;background:#1e293b!important}.hm-control{height:38px!important;border-color:#475569!important;background:#0f172a!important;color:#cbd5e1!important}.hm-search svg{color:#7590ab!important}
+</style>
 @endsection
 @section('content')
-<!-- begin:: Subheader -->
-<div class="kt-subheader   kt-grid__item" id="kt_subheader">
-	<div class="kt-container  kt-container--fluid ">
-		<div class="kt-subheader__main">
-			<h3 class="kt-subheader__title">Head </h3>
-			<span class="kt-subheader__separator kt-hidden"></span>
-			<div class="kt-subheader__breadcrumbs">
-				<a href="#" class="kt-subheader__breadcrumbs-home"><i class="flaticon-earth-globe"></i></a>
-			</div>
-		</div>
-		<div class="kt-subheader__toolbar">
-			
-		</div>
-	</div>
-</div>
-<!-- end:: Subheader -->
-<!--content -->
-<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
-    <div class="kt-portlet kt-portlet--mobile">
-        <div class="kt-portlet__head kt-portlet__head--lg">
-            <div class="kt-portlet__head-label">
-                <span class="kt-portlet__head-icon">
-                    <i class="kt-font-brand flaticon-earth-globe"></i>
-                </span>
-                <h3 class="kt-portlet__head-title">
-                    Daftar Admin & Head 
-                </h3>
-            </div>
-            <div class="kt-portlet__head-toolbar">
-                <div class="kt-portlet__head-toolbar">
-                    <div class="kt-portlet__head-wrapper">
-                        <div class="kt-portlet__head-actions">
-                      
-                          
-                            <a href="javascript:;" data-toggle="modal" data-target="#headcreate" class="btn btn-brand btn-elevate btn-icon-sm">
-                                <i class="la la-plus"></i>
-                                Buat 
-                            </a>
-                        </div>
-                    </div>
-                </div>
-               
-            </div>
-        </div>
-        <div class="kt-portlet__body">
-
-            <!--begin: Datatable -->
-            <div class="row">
-                <div class="col-lg-12">
-                    <table class="table table-striped- table-bordered table-hover table-checkable dataTable no-footer dtr-inline" id="head-table" >
-                        <thead>
-                            <tr role="row">
-                                <th>Nama</th>
-                                <th>Peran</th>
-                                <th>Divisi</th>
-                                <th>Email</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td colspan="4"><center>Loading Data</center></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!--end: Datatable -->
-        </div>
-    </div>
-</div>
-<!--end content-->
+@php $users=App\User::orderBy('name')->get();$divisions=DB::table('divisi')->orderBy('name')->get();$divisionNames=$divisions->pluck('name','id');$adminCount=$users->where('role','admin')->count();$headCount=$users->where('role','head')->count(); @endphp
+@if(session('success'))<div class="hm-alert ok">{{ session('success') }}</div>@endif @if(session('error'))<div class="hm-alert err">{{ session('error') }}</div>@endif
+<div class="hm-head"><div><h1 class="hm-title">Admin &amp; Head Management</h1><p class="hm-sub">Configure access levels and organizational leadership.</p></div><div class="hm-actions"><button class="hm-btn" type="button">Import</button><button id="openHeadModal" class="hm-btn primary" type="button">+ Add New User</button></div></div>
+<div class="hm-filter"><div class="hm-search"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="headSearch" class="hm-control" type="search" placeholder="Search employees by name, ID or email..."></div><select id="headDivision" class="hm-control"><option value="">All Divisions</option>@foreach($divisions as $division)<option value="{{ strtolower($division->name) }}">{{ $division->name }}</option>@endforeach</select></div>
+<div class="hm-stats"><div class="hm-stat"><span>Total Admins</span><strong>{{ $adminCount }}</strong></div><div class="hm-stat"><span>Department Heads</span><strong>{{ $headCount }}</strong></div><div class="hm-stat"><span>Active Today</span><strong>{{ $users->count() }}</strong></div><div class="hm-stat"><span>Pending Changes</span><strong>0</strong></div></div>
+<div class="hm-panel"><div class="hm-table-wrap"><table class="hm-table"><thead><tr><th>Name</th><th>Email Address</th><th>Role</th><th>Divisions</th><th>Last Login</th><th>Actions</th></tr></thead><tbody id="headRows">@forelse($users as $user)@php $names=collect(array_filter(array_map('intval',explode(',',$user->divisi_id))))->map(fn($id)=>$divisionNames[$id]??null)->filter(); @endphp<tr data-search="{{ strtolower($user->name.' '.$user->email.' '.$user->role.' '.$names->implode(' ')) }}" data-division="{{ strtolower($names->implode(' ')) }}"><td><div class="hm-person"><span class="hm-avatar">{{ strtoupper(substr($user->name,0,2)) }}</span><span><span class="hm-name">{{ $user->name }}</span><br><span class="hm-status">Active</span></span></div></td><td>{{ $user->email }}</td><td><span class="hm-role {{ $user->role==='admin'?'admin':'' }}">{{ ucfirst($user->role) }}</span></td><td>@forelse($names as $name)<span class="hm-tag">{{ $name }}</span>@empty<span class="hm-tag">All</span>@endforelse</td><td>{{ optional($user->updated_at)->format('Y-m-d H:i') }}</td><td><div class="hm-icons"><a class="hm-icon" href="{{ url('/head/edit/'.$user->id) }}"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></a>@if($user->id!==Auth::id())<a class="hm-icon" href="{{ url('/head/destroy/'.$user->id) }}" onclick="return confirm('Delete this account?')"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M4 7h16M9 7V4h6v3m-9 0l1 13h10l1-13"/></svg></a>@endif</div></td></tr>@empty<tr><td colspan="6">No users found.</td></tr>@endforelse</tbody></table></div><div class="hm-foot">Showing {{ $users->count() }} users</div></div>
+<div id="headModal" class="hm-modal"><div class="hm-dialog"><div class="hm-modal-head"><div><h2>Add New Admin or Head</h2><p>Configure credentials and access levels for a new administrative user.</p></div><button id="closeHeadModal" class="hm-close" type="button">&times;</button></div><form action="{{ route('head.store') }}" method="POST">@csrf<div class="hm-modal-grid"><div class="hm-form-grid"><div class="hm-group full"><label class="hm-label">Full Name</label><input class="hm-control" name="name" placeholder="e.g. John Doe" required></div><div class="hm-group full"><label class="hm-label">Email Address</label><input class="hm-control" type="email" name="email" placeholder="e.g. admin@company.com" required></div><div><label class="hm-label">Role</label><select class="hm-control" name="role" required><option value="">Select Role</option><option value="admin">Admin</option><option value="head">Head</option></select></div><div><label class="hm-label">Division</label><select class="hm-control" name="divisi_id[]" required><option value="">Select Division</option>@foreach($divisions as $division)<option value="{{ $division->id }}">{{ $division->name }}</option>@endforeach</select></div><div class="hm-group full"><label class="hm-label">Temporary Password</label><input class="hm-control" type="password" name="password" minlength="6" required></div><div class="hm-group full hm-switch"><span><strong style="font-size:8px">Active Status</strong><br><small style="color:#8198b1;font-size:7px">Enable access immediately</small></span><input type="checkbox" checked disabled></div></div><aside><div class="hm-help"><h3>Role Tips</h3><p><strong>Admins</strong> have full access to all divisions and system management.</p><p><strong>Heads</strong> manage permissions within assigned divisions.</p></div><div class="hm-help" style="margin-top:8px"><h3>Quick Reference</h3><ul><li>Use a unique email.</li><li>Password requires 6 characters.</li><li>Division controls data scope.</li></ul></div></aside></div><div class="hm-modal-foot"><button id="cancelHeadModal" class="hm-btn" type="button">Cancel</button><button class="hm-btn primary" type="submit">Create User</button></div></form></div></div>
 @endsection
-@push('script-js')
-<script>
-$(document).ready(function(){
-    var datatable1 = $("#head-table").DataTable({
-        drawCallback:function(){$(".dataTables_paginate > .pagination").addClass("pagination-rounded")},
-        responsive:true,
-        "bFilter": true,
-        bStateSave: true,
-        paging:true,
-        select:true,
-        serverSide:true,
-        "bInfo" : false,
-        ajax:{
-            url:'{{ route('head.ajax') }}',
-            type:'post',
-            data:{"_token": "{{ csrf_token() }}"},
-        },
-        columns:[
-            { data:'name'},
-            { data:'role'},
-            { data:'divisi'},
-            { data:'email'},
-            { data:'actions'},
-        ],
-    });
-
-
-    /* javascript begin flash message */
-        setTimeout(function(){
-            $('.float-alert').addClass('active');
-        },100)
-        setTimeout(function(){
-            $('.float-alert').removeClass('active');
-        },2000)
-        setTimeout(function(){
-            $('.float-alert').addClass('d-none');
-        },2100)
-    /* javascript end flash message */
-});
-
-/* begin form edit */
-function editModal(id){
-    var id = $(id).data('id');
-    $('#headedit').modal('show');
-    $.get("head/edit/"+id, function(data){
-        $('#employee-edit-id').val(data.id);
-        $('#name-edit').val(data.name);
-        $('#role-edit').val(data.role);
-        $('#email-edit').val(data.email);
-        console.log(data);
-    });
-}
-/* end form edit */
-
-</script>
-@endpush
+@push('script-js')<script>(function(){var modal=document.getElementById('headModal');function close(){modal.classList.remove('open')}document.getElementById('openHeadModal').addEventListener('click',function(){modal.classList.add('open')});document.getElementById('closeHeadModal').addEventListener('click',close);document.getElementById('cancelHeadModal').addEventListener('click',close);modal.addEventListener('click',function(e){if(e.target===modal)close()});var search=document.getElementById('headSearch'),division=document.getElementById('headDivision');function filter(){var q=search.value.toLowerCase(),d=division.value;document.querySelectorAll('#headRows tr[data-search]').forEach(function(row){row.style.display=(!q||row.dataset.search.includes(q))&&(!d||row.dataset.division.includes(d))?'':'none'})}search.addEventListener('input',filter);division.addEventListener('change',filter)})();</script>@endpush

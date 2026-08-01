@@ -87,9 +87,10 @@ class employeeController extends Controller
 
     public function store(request $request){
         $validator = Validator::make($request->all(),[
-            'name' =>'required',
-            'email' =>'required',
-            'password' =>'required',
+            'name' =>'required|string|max:255',
+            'email' =>'required|email|max:255',
+            'divisi_id' => 'required|integer|exists:divisi,id',
+            'password' =>'required|string|min:6',
         ]);
 
         if($validator->fails()){
@@ -124,8 +125,10 @@ class employeeController extends Controller
     
     public function update(request $request){
         $validator = Validator::make($request->all(),[
-            'name' =>'required',
-            'email' =>'required'
+            'name' =>'required|string|max:255',
+            'email' =>'required|email|max:255',
+            'divisi_id' => 'required|integer|exists:divisi,id',
+            'password' => 'nullable|string|min:6'
         ]);
         if($validator->fails()){
             return redirect()->back()->with(['error'=>'Required Field!']);
@@ -159,6 +162,9 @@ class employeeController extends Controller
 
     public function destroy($id){
         $employee = Employee::find($id);
+        if (!$employee) {
+            return redirect()->back()->with(['error'=>'Employee not found.']);
+        }
         $employee->delete();
         return redirect()->back()->with(['success'=>'Employee Success Destroy !']);
     }

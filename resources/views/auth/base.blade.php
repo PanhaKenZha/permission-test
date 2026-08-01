@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>CLICKGROUP GAMING | Permission Staff</title>
+    <title>CALTECH | Permission Staff</title>
     <link href="{{ asset('css/tailwind.css') }}" rel="stylesheet">
     <style>
         :root { --navy:#071b3d; --navy2:#061630; --blue:#08a9e6; --logo:#0876df; --ink:#111827; --muted:#687386; --field:#e4eaf2; --line:#d3dbe6; }
@@ -73,7 +73,7 @@
     <div class="phone-frame">
         <section class="content">
             <header class="brand">
-                <img src="{{ asset('demo8/assets/media/demos/demo8/click-logo.webp') }}" alt="ClickGroup Gaming">
+                <img src="{{ asset('images/caltechlogo.png') }}" alt="Caltech Permission Staff">
                 <p>Permission Staff Application</p>
             </header>
 
@@ -81,15 +81,15 @@
                 <h1>Welcome Back</h1>
                 <p class="subtitle">Select Login Type</p>
                 <div class="roles" role="radiogroup" aria-label="Login type">
-                    <button type="button" class="role active" data-label="Admin & Head" data-action="{{ route('login') }}">
+                    <button type="button" class="role active" data-label="Admin & Head" data-url="{{ route('login') }}" data-action="{{ route('login') }}">
                         <span class="role-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 15l-3.5 2 1-4-3-2.7 4.1-.3L12 6l1.4 4 4.1.3-3 2.7 1 4z"/></svg></span>
                         <span class="role-copy"><strong>Admin &amp; Head</strong><small>Full system access</small></span><span class="radio"></span>
                     </button>
-                    <button type="button" class="role" data-label="Permit Officer" data-action="{{ route('login') }}">
+                    <button type="button" class="role" data-label="Permit Officer" data-url="{{ route('login') }}" data-action="{{ route('login') }}">
                         <span class="role-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 12h6m-6 4h6M9 8h2m-5-4h9l3 3v13H6z"/></svg></span>
                         <span class="role-copy"><strong>Permit Officer</strong><small>Inspection &amp; approval</small></span><span class="radio"></span>
                     </button>
-                    <button type="button" class="role" data-label="Staff User" data-action="{{ route('karyawan.login') }}">
+                    <button type="button" class="role" data-label="Staff User" data-url="{{ route('karyawan.login') }}" data-action="{{ route('karyawan.login') }}">
                         <span class="role-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M16 20H8v-2a4 4 0 018 0v2zM12 12a4 4 0 100-8 4 4 0 000 8z"/></svg></span>
                         <span class="role-copy"><strong>Staff User</strong><small>General user access</small></span><span class="radio"></span>
                     </button>
@@ -123,7 +123,18 @@
     var selected = roles[0], roleStep = document.getElementById('roleStep'), loginStep = document.getElementById('loginStep');
     var back = document.getElementById('backButton'), form = document.getElementById('loginForm');
     function choose(role) { selected = role; roles.forEach(function (item) { item.classList.toggle('active', item === role); }); }
-    function showLogin() { form.action = selected.dataset.action; roleStep.classList.add('hidden-step'); loginStep.classList.remove('hidden-step'); back.classList.add('show'); setTimeout(function(){ document.getElementById('email').focus(); }, 0); }
+    function showLogin() {
+        var target = new URL(selected.dataset.url, window.location.origin);
+        if (target.pathname !== window.location.pathname) {
+            window.location.assign(target.href);
+            return;
+        }
+        form.action = selected.dataset.action;
+        roleStep.classList.add('hidden-step');
+        loginStep.classList.remove('hidden-step');
+        back.classList.add('show');
+        setTimeout(function(){ document.getElementById('email').focus(); }, 0);
+    }
     roles.forEach(function (role) { role.addEventListener('click', function () { choose(role); }); });
     document.getElementById('continueButton').addEventListener('click', showLogin);
     back.addEventListener('click', function () { loginStep.classList.add('hidden-step'); roleStep.classList.remove('hidden-step'); back.classList.remove('show'); });
@@ -134,3 +145,4 @@
 </script>
 </body>
 </html>
+

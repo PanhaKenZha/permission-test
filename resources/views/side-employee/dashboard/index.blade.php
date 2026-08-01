@@ -1,376 +1,58 @@
-@extends('layouts.base-employee',[
-	'pages'=>'dashboard'
-])
-@section('content')
-<!-- begin:: Subheader -->
+@extends('layouts.base-employee')
+@section('css-stack')
 <style>
-	@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
-
-a {
-    color: #fff;
-    text-decoration: none
-}
-
-
-.ticker {
-    display: flex;
-    flex-wrap: wrap;
-    width: 80%;
-    height: 30px;
-    margin: 0 auto
-}
-
-.news {
-	color: white;
-    width: 76%;
-    background: #cc4444;
-    padding: 0 2%
-}
-
-.title {
-	color:white;
-    width: 20%;
-    text-align: center;
-    background: #c81c1c;
-    position: relative
-}
-
-.title h5 {
-    font-size: 14px;
-    margin: 10% 0
-}
-
-.news marquee {
-    font-size: 14px;
-    margin-top: 12px
-}
-
-.news-content p {
-    margin-right: 41px;
-    display: inline
-}
-@media only screen and (max-width: 600px) {
-  .custom-mobile-toolbar {
-		margin-top:10px;
-		width:100%;
-  }
-}
+.ed-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px}.ed-title{margin:0;color:#475569;font-size:29px;font-weight:700}.ed-subtitle{margin:2px 0 25px;color:#7b8798;font-size:12px}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.ed-card{border:1px solid #d8e0ea;border-radius:10px;background:#fff;box-shadow:0 2px 5px rgba(15,23,42,.04)}.stat-card{padding:17px 19px}.stat-top{display:flex;align-items:center;justify-content:space-between;color:#475569;font-size:11px}.stat-icon{display:flex;width:27px;height:27px;align-items:center;justify-content:center;border-radius:50%;background:#e6f6fd;color:#0ea5e9;font-size:13px}.stat-value{margin-top:10px;color:#475569;font-size:25px;font-weight:700}.stat-change{margin-left:8px;color:#10b981;font-size:9px}.stat-change.warn{color:#f59e0b}.timer-card{margin-top:18px;padding:20px 22px;background:linear-gradient(135deg,#06a8e7,#13aee5);color:#fff}.timer-heading{font-size:13px;font-weight:600}.timer-request{margin-top:14px;font-size:10px}.timer-row{display:flex;align-items:center;gap:18px}.timer-value{flex:1;margin:3px 0 12px;font-family:monospace;font-size:31px;font-weight:700;letter-spacing:5px}.timer-actions{display:flex;gap:9px}.timer-button{border:1px solid rgba(255,255,255,.7);border-radius:6px;background:transparent;color:#fff;padding:10px 18px;font-size:10px;text-decoration:none!important}.timer-button.primary{background:#fff;color:#159fd4}.timer-track{height:4px;border-radius:4px;background:rgba(255,255,255,.35)}.timer-track span{display:block;width:65%;height:100%;background:#fff}.timer-times{display:flex;justify-content:space-between;margin-top:8px;font-size:8px}.history-card{margin-top:18px}.card-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #e2e8f0;font-size:12px;font-weight:600}.card-link{color:#0ea5e9;font-size:9px;font-weight:500}.history-item{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid #edf1f5}.history-item:last-child{border:0}.history-icon{display:flex;width:31px;height:31px;align-items:center;justify-content:center;border-radius:50%;background:#e7f9f4;color:#10b981}.history-copy{min-width:0;flex:1}.history-name{color:#475569;font-size:11px;font-weight:600}.history-date{color:#94a3b8;font-size:8px}.badge-status{border-radius:999px;padding:4px 9px;font-size:7px;font-weight:600;text-transform:uppercase}.badge-approved{background:#dcfce7;color:#059669}.badge-pending{background:#fef3c7;color:#d97706}.badge-finished{background:#e7f4fb;color:#64748b}.request-card{padding:19px}.request-head{display:flex;justify-content:space-between}.request-title{margin:0;color:#475569;font-size:15px;font-weight:700}.request-help{margin:3px 0 14px;color:#7b8798;font-size:9px;line-height:1.5}.doc-icon{color:#38bdf8;font-size:31px}.field-label{display:block;margin:10px 0 5px;color:#475569;font-size:8px;font-weight:700}.field{width:100%;height:34px;border:1px solid #e1e8ef;border-radius:6px;background:#fff;padding:0 10px;color:#64748b;font-size:9px;outline:0}.field:focus{border-color:#0ea5e9}.field-area{height:76px;padding-top:9px;resize:none}.submit-request{width:100%;margin-top:14px;border:0;border-radius:6px;background:#0ea5e9;color:#fff;padding:12px;font-size:10px;font-weight:600}.calendar{margin-top:18px;padding:18px}.calendar-title{color:#475569;font-size:11px;font-weight:700}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:14px;text-align:center;font-size:8px}.calendar-day{color:#64748b}.calendar-date{padding:5px 0;border-radius:5px;color:#64748b}.calendar-date.today{background:#0ea5e9;color:#fff}.calendar-notes{margin-top:14px;color:#64748b;font-size:8px;line-height:1.9}.dot{display:inline-block;width:5px;height:5px;margin-right:5px;border-radius:50%;background:#0ea5e9}.policy{position:relative;margin-top:24px;padding:17px 20px;border:1px solid #cdd8e5;border-radius:8px;background:#e5ebf2;color:#64748b;font-size:9px}.policy strong{display:block;margin-bottom:13px;color:#0ea5e9;font-size:8px}.policy b{color:#0ea5e9}.empty-state{padding:25px;color:#94a3b8;font-size:10px;text-align:center}
+html.dark .ed-card,html.dark .field{border-color:#334155;background:#111827;color:#cbd5e1}html.dark .ed-title,html.dark .stat-value,html.dark .history-name,html.dark .request-title,html.dark .calendar-title{color:#e2e8f0}html.dark .history-item,html.dark .card-header{border-color:#293548}html.dark .policy{border-color:#334155;background:#1e293b}
+@media(max-width:980px){.ed-grid{grid-template-columns:1fr}.right-column{display:grid;grid-template-columns:1fr 1fr;gap:18px}.calendar{margin-top:0}}@media(max-width:650px){.stat-grid,.right-column{grid-template-columns:1fr}.timer-row{align-items:flex-start;flex-direction:column}.timer-value{font-size:25px}.ed-title{font-size:23px}}
 </style>
-<div class="kt-subheader   kt-grid__item" id="kt_subheader">
-	<div class="kt-container  kt-container--fluid ">
-		<div class="kt-subheader__main">
-			<h3 class="kt-subheader__title">Dashboard</h3>
-			<span class="kt-subheader__separator kt-hidden"></span>
-			<div class="kt-subheader__breadcrumbs">
-				<a href="#" class="kt-subheader__breadcrumbs-home"><i class="flaticon2-shelter"></i></a>
-				<span class="kt-subheader__breadcrumbs-separator"></span>
-				<a href="" class="kt-subheader__breadcrumbs-link">Dashboard</a>
-			</div>
-		</div>
-		@if($announ)
-			<div class="container">
-				<div class="ticker">
-					<div class="news">
-						<marquee class="news-content">
-							<p>{{$announ->pengumuman}}</p>
-						</marquee>
-					</div>
-				</div>
-			</div>
-		@endif
-		<div class="kt-subheader__toolbar custom-mobile-toolbar">
-			<div class="kt-subheader__wrapper">
-				<a href="javascript:;" class="btn kt-subheader__btn-daterange" data-toggle="kt-tooltip" title="Select dashboard daterange" data-placement="left">
-					<span class="kt-subheader__btn-daterange-title">Today</span>&nbsp;
-					<span class="kt-subheader__btn-daterange-date">{{date('d F Y')}}</span>
-					<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" class="kt-svg-icon kt-svg-icon--sm">
-						<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-							<rect x="0" y="0" width="24" height="24" />
-							<path d="M4.875,20.75 C4.63541667,20.75 4.39583333,20.6541667 4.20416667,20.4625 L2.2875,18.5458333 C1.90416667,18.1625 1.90416667,17.5875 2.2875,17.2041667 C2.67083333,16.8208333 3.29375,16.8208333 3.62916667,17.2041667 L4.875,18.45 L8.0375,15.2875 C8.42083333,14.9041667 8.99583333,14.9041667 9.37916667,15.2875 C9.7625,15.6708333 9.7625,16.2458333 9.37916667,16.6291667 L5.54583333,20.4625 C5.35416667,20.6541667 5.11458333,20.75 4.875,20.75 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" />
-							<path d="M2,11.8650466 L2,6 C2,4.34314575 3.34314575,3 5,3 L19,3 C20.6568542,3 22,4.34314575 22,6 L22,15 C22,15.0032706 21.9999948,15.0065399 21.9999843,15.009808 L22.0249378,15 L22.0249378,19.5857864 C22.0249378,20.1380712 21.5772226,20.5857864 21.0249378,20.5857864 C20.7597213,20.5857864 20.5053674,20.4804296 20.317831,20.2928932 L18.0249378,18 L12.9835977,18 C12.7263047,14.0909841 9.47412135,11 5.5,11 C4.23590829,11 3.04485894,11.3127315 2,11.8650466 Z M6,7 C5.44771525,7 5,7.44771525 5,8 C5,8.55228475 5.44771525,9 6,9 L15,9 C15.5522847,9 16,8.55228475 16,8 C16,7.44771525 15.5522847,7 15,7 L6,7 Z" fill="#000000" />
-						</g>
-					</svg> 
-				</a>
-			</div>
-		</div>
-	</div>
-</div>
-<!-- end:: Subheader -->
-<!-- begin:: Content -->
-<div class="kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid">
-	<!--Begin::Dashboard 4-->
-	<!--Begin::Row-->
-	<div class="row">
-		<div class="col-xl-4">
-			<!--begin:: Widgets/Quick Stats-->
-			<div class="row">
-				@foreach($permissionType as $row)
-				<div class="col-lg-6">
-					<div class="kt-portlet">
-						<div class="kt-portlet__body kt-portlet__body--fluid">
-							<div class="kt-widget26">
-								<div class="kt-widget26__content">
-									<span class="kt-widget26__number">{{$row->permission_type}}</span>
-									@if($row->point == 0)
-									<span class="kt-widget26__desc ">{{$row->time}} Menit</span>
-									@else 
-									<span class="kt-widget26__desc ">{{$row->time}} Menit | {{$row->point}} Limit</span>
-									@endif
-									
-								</div>
-								<div class="kt-widget26__chart" style="height:50px; width: 230px;">
-									<div class="kt-section__content kt-section__content--solid">
-										@if($row->point == 0)
-											<a  href="javascript:;" data-id="{{$row->id}}" onclick="permissionunlimited(this)" class="btn btn-warning  btn-sm"><i class="flaticon2-telegram-logo"></i>Minta Izin</a>
-										@else 
-											<a  href="javascript:;" data-id="{{$row->id}}" onclick="permission(this)" class="btn btn-facebook btn-sm"><i class="flaticon2-telegram-logo"></i>Minta Izin</a>
-										@endif
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				@endforeach
-			
-			</div>
-			<!--end:: Widgets/Quick Stats-->
-		</div>
-		<div class="col-xl-8">
-			<!--begin:: Widgets/Order Statistics-->
-			<div class="kt-portlet kt-portlet--height-fluid">
-				<div class="kt-portlet__head">
-					<div class="kt-portlet__head-label">
-						<h3 class="kt-portlet__head-title">
-							Daftar Cek Status Izin
-						</h3>
-					</div>
-					<div class="kt-portlet__head-toolbar">
-						@php 
-							if($timer != null){
-								$time = $timer;
-							}else{
-								$time = 0;
-							}
-						@endphp
-						<input type="hidden" class="gettimer" id="getTimer" value="{{$time}}">
-						<form action="{{url("karyawan/dashboard/overtime")}}" method="POST" id="form-over-time">
-							{{ csrf_field() }}
-							@php
-								$employeeid="";
-								if(isset($employee->id)){
-									$employeeid = $employee->id;
-								}else{
-									$employeeid = 0;
-								}
-							@endphp 
-
-							<input type="hidden" name="overtimerid" value="{{$employeeid}}">
-						</form>
-						
-						<div class="form-control ">Waktu Izin <span id="time">00:00</span> Menit</div>
-					</div>
-				</div>
-				<div class="kt-portlet__body kt-portlet__body--fluid">
-					<div class="kt-widget12">
-						<div class="row">
-							<div class="col-lg-12">
-								<table class="table table-striped- table-bordered table-hover table-checkable dataTable no-footer dtr-inline" id="dashboard-employe-table" >
-									<thead>
-										<tr role="row">
-											<th>Izin</th>
-											<th>Waktu</th>
-											<th>Status</th>
-											<th>Waktu Izin</th>
-											<th>Batas Izin</th>
-											<th>Hasil</th>
-											<th>Status Izin</th>
-											<th>Disetujui Oleh</th>
-											<th>Aksi</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td colspan="9"><center>Loading Data</center></td>
-										</tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
-						<div class="kt-widget12__chart" style="height:50px;">
-							
-						</div>
-					</div>
-				</div>
-			</div>
-			<!--end:: Widgets/Order Statistics-->
-		</div>
-	</div>
-	<!--End::Row-->
-	<!--End::Dashboard 4-->
-</div>
-<!-- end:: Content -->
 @endsection
-@push('script-js')
+@section('content')
+@php
+ $employeeUser=Auth::guard('karyawan')->user();
+ $firstName=explode(' ',trim($employeeUser->name))[0];
+ $activeType=$employee ? $permissionType->firstWhere('id',$employee->permission_type_id) : null;
+ $seconds=max(0,(int)$timer*60);
+ $statusClass=function($status,$finished){ if($finished) return 'finished'; return strtolower($status)==='approve'?'approved':'pending'; };
+ $monthStart=now()->startOfMonth(); $blankDays=(int)$monthStart->format('N')-1; $daysInMonth=now()->daysInMonth;
+@endphp
+<div class="ed-grid">
+ <section>
+  <h1 class="ed-title">Welcome back, {{ $firstName }}</h1><p class="ed-subtitle">Here's an overview of your leave and permission status.</p>
+  @if($announ)<div class="policy" style="margin:0 0 18px"><strong>ANNOUNCEMENT</strong>{{ $announ->pengumuman }}</div>@endif
+  <div class="stat-grid">
+   <div class="ed-card stat-card"><div class="stat-top">Monthly Total <span class="stat-icon">▣</span></div><div class="stat-value">{{ $monthlyTotal }}</div><span class="stat-change">↗ this month</span></div>
+   <div class="ed-card stat-card"><div class="stat-top">Approved <span class="stat-icon" style="color:#10b981;background:#e7f9f4">◎</span></div><div class="stat-value">{{ $approvedTotal }}</div><span class="stat-change">Standard approval rate</span></div>
+   <div class="ed-card stat-card"><div class="stat-top">Pending <span class="stat-icon" style="color:#f59e0b;background:#fff7df">◉</span></div><div class="stat-value">{{ $pendingTotal }}</div><span class="stat-change warn">Needs HR attention</span></div>
+  </div>
+  <div class="ed-card timer-card">
+   <div class="timer-heading">◷ Active Permission Timer</div><div class="timer-request">Current Request: {{ $activeType ? $activeType->permission_type : 'No active permission' }}</div>
+   <div class="timer-row"><div id="activeTimer" class="timer-value" data-seconds="{{ $seconds }}">{{ gmdate('H:i:s',$seconds) }}</div>@if($employee)<div class="timer-actions"><a class="timer-button primary" href="{{ route('employee.stop-permission',$employee->id) }}">Finish Now</a><button class="timer-button" type="button">Extend</button></div>@endif</div>
+   <div class="timer-track"><span></span></div><div class="timer-times"><span>Started {{ $employee && $employee->time_permission ? date('h:i A',strtotime($employee->time_permission)) : '--' }}</span><span>Allocated {{ $activeType ? $activeType->time.' minutes' : '--' }}</span></div>
+  </div>
+  <div id="permission-history" class="ed-card history-card"><div class="card-header"><span>Brief History</span><span class="card-link">Latest requests</span></div>
+   @forelse($history as $item)<div class="history-item" data-employee-search="{{ strtolower($item->permission_type.' '.$item->status.' '.$item->status_permission) }}"><span class="history-icon">✓</span><div class="history-copy"><div class="history-name">{{ $item->permission_type }}</div><div class="history-date">{{ optional($item->created_at)->format('M d, Y') }} · {{ $item->time }} minutes</div></div><span class="badge-status badge-{{ $statusClass($item->status,$item->status_permission) }}">{{ $item->status_permission ?: $item->status }}</span></div>@empty<div class="empty-state">No permission history yet.</div>@endforelse
+  </div>
+ </section>
+ <aside class="right-column">
+  <form id="request-form" class="ed-card request-card"><div class="request-head"><div><h2 class="request-title">Request Permission</h2><p class="request-help">Need to step out for a meeting, emergency, or personal matter? Submit a quick request here.</p></div><span class="doc-icon">▤</span></div>
+   <label class="field-label" for="permissionType">PERMISSION TYPE</label><select id="permissionType" class="field" required><option value="">Select permission type</option>@foreach($permissionType as $type)<option value="{{ $type->id }}" data-time="{{ $type->time }}">{{ $type->permission_type }}</option>@endforeach</select>
+   <label class="field-label" for="duration">DURATION (MINUTES)</label><input id="duration" class="field" placeholder="Select a permission type" readonly>
+   <label class="field-label" for="reason">REASON</label><textarea id="reason" class="field field-area" placeholder="Brief explanation..."></textarea><button class="submit-request" type="submit">Submit Request</button>
+  </form>
+  <div class="ed-card calendar"><div class="calendar-title">{{ now()->format('F Y') }}</div><div class="calendar-grid">@foreach(['M','T','W','T','F','S','S'] as $day)<b class="calendar-day">{{ $day }}</b>@endforeach @for($i=0;$i<$blankDays;$i++)<span></span>@endfor @for($day=1;$day<=$daysInMonth;$day++)<span class="calendar-date {{ $day==now()->day?'today':'' }}">{{ $day }}</span>@endfor</div><div class="calendar-notes"><div><span class="dot"></span>Team schedule</div><div><span class="dot" style="background:#10b981"></span>Permission deadline</div></div></div>
+ </aside>
+</div>
+<div class="policy"><strong>POLICY REMINDER</strong>Requests must be submitted at least <b>48 hours</b> in advance for administrative processing.</div>
+@endsection
+@section('script')
 <script>
-
-var pusher = new Pusher('10960b014aff81235f62', {
-      cluster: 'ap1'
-    });
-
-    var channel = pusher.subscribe('refreshemp');
-	channel.bind('refreshemp-event', function(data) {
-		$.get("{{ url('/karyawan/runtimer')}}",function(data){
-			console.log(data);
-			$.each(data, function(index, row) {
-				if(row.status == 'approve' && row.cek_employee == 1){
-				window.location.href = "{{URL::to('karyawan/confirmation')}}"+"/"+row.id;
-			}else if(row.status == 'decline' && row.cek_employee == 1){
-				window.location.href = "{{URL::to('karyawan/confirmation')}}"+"/"+row.id;
-			}
-			});
-		});
-      $('#dashboard-employe-table').DataTable().ajax.reload(null, false);
-    });
-	
-  	$.fn.dataTable.ext.errMode = 'none';
-    var employee = $("#dashboard-employe-table").DataTable({
-        drawCallback:function(){$(".dataTables_paginate > .pagination").addClass("pagination-rounded")},
-        responsive:true,
-        "bFilter": true,
-		stateSave: true,
-        paging:true,
-        select:true,
-        serverSide:true,
-        "bInfo" : false,
-        
-		
-        ajax:{
-            url:'{{ route('employee.requestpermission.ajax') }}',
-            type:'post',
-            data:{"_token": "{{ csrf_token() }}"},
-        },
-        columns:[
-            { data:'permission_type'},
-            { data:'time'},
-            { data:'status'},
-			{ data:'time_permission'},
-			{ data:'time_limit'},
-			{ data:"time_result"},
-			{ data:'status_permission'},
-			{ data:'approve_by'},
-			{ data:'actions'},
-        ],
-    });
-
-
-	function permission(id){
-		var id = $(id).data('id');
-		$.ajax({
-			url:'{{ route('employee.requestpostpermission') }}',
-			type:'POST',
-			data:{"_token": "{{ csrf_token() }}","id":id},
-			success:function(response){
-				console.log(response);
-				if(response.status == true){
-					var text = response.message;
-					swal.fire({
-						title: "Peringatan!",
-						text: ""+text+"",
-						type: "error",
-					
-					});
-				}else if(response.active == true){
-					var text = response.message;
-					swal.fire({
-						title: "Peringatan!",
-						text: ""+text+"",
-						type: "error",
-					});
-				}else{
-					employee.ajax.reload(null, false); 
-				}
-				
-			},
-		});
-	}
-
-	function permissionunlimited(id){
-		var id = $(id).data('id');
-		$.ajax({
-			url:'{{ route('employee.requestpostpermissionunlimited') }}',
-			type:'POST',
-			data:{"_token": "{{ csrf_token() }}","id":id},
-			success:function(response){
-				if(response.active == true){
-					var text = response.message;
-					var text = response.message;
-					swal.fire({
-						title: "Peringatan!",
-						text: ""+text+"",
-						type: "error",
-					});
-				}else{
-					employee.ajax.reload(false); 
-				}
-				
-			},
-		});
-	}
-
-	var timer = 60 * $('#getTimer').val();
-	if (localStorage.getItem("counter")) {
-		if (localStorage.getItem("counter") <= 0) {
-			value = timer;
-		} else {
-			value = localStorage.getItem("counter");
-		}
-	} else {
-		value = timer;
-	}
-	var minutes = parseInt(value / 60, 10);
-	var seconds = parseInt(value % 60, 10);
-	minutes = minutes < 10 ? "0" + minutes : minutes;
-	seconds = seconds < 10 ? "0" + seconds : seconds;
-	document.getElementById('time').innerHTML = minutes +":"+seconds;
-	var counter = function() {
-		if (value <= 0) {
-			localStorage.setItem("counter", timer);
-			value = timer;
-		} else {
-			--value;
-			if(value <= 0){
-				$('#form-over-time').submit();
-				clearInterval(interval);
-			}
-			localStorage.setItem("counter", value);
-		}
-		var minutes = parseInt(value / 60, 10);
-		var seconds = parseInt(value % 60, 10);
-		minutes = minutes < 10 ? "0" + minutes : minutes;
-		seconds = seconds < 10 ? "0" + seconds : seconds;
-	
-		
-		document.getElementById('time').innerHTML = minutes+ ":" +seconds;
-	};
-
-	function stopPermission(){
-	
-		localStorage.removeItem("counter");
-		clearInterval(interval);
-	}
-
-	var interval = setInterval(function() {
-		
-		counter(); 
-	}, 1000);
-
-
-
-
-
-
+(function(){
+ var select=document.getElementById('permissionType'),duration=document.getElementById('duration'),form=document.getElementById('request-form');
+ select.addEventListener('change',function(){duration.value=this.options[this.selectedIndex].dataset.time||''});
+ form.addEventListener('submit',function(e){e.preventDefault();if(!select.value)return;var button=form.querySelector('button[type=submit]');button.disabled=true;button.textContent='Submitting...';fetch('{{ route('employee.requestpostpermission') }}',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-TOKEN':'{{ csrf_token() }}','Accept':'application/json'},body:JSON.stringify({id:select.value})}).then(function(r){return r.json().catch(function(){return {}})}).then(function(data){if(data.status||data.active){alert(data.message||'Unable to submit request.');button.disabled=false;button.textContent='Submit Request'}else{location.reload()}}).catch(function(){alert('The request could not be submitted. Please try again.');button.disabled=false;button.textContent='Submit Request'});
+ });
+ var timer=document.getElementById('activeTimer'),remaining=parseInt(timer.dataset.seconds||'0',10);if(remaining>0)setInterval(function(){remaining=Math.max(0,remaining-1);var h=Math.floor(remaining/3600),m=Math.floor(remaining%3600/60),s=remaining%60;timer.textContent=[h,m,s].map(function(n){return String(n).padStart(2,'0')}).join(':')},1000);
+ var search=document.getElementById('employeeNavSearch');if(search)search.addEventListener('input',function(){var query=this.value.toLowerCase();document.querySelectorAll('[data-employee-search]').forEach(function(row){row.style.display=row.dataset.employeeSearch.indexOf(query)>-1?'flex':'none'})});
+})();
 </script>
-@endpush
-
-
+@endsection

@@ -3,13 +3,13 @@
 @endphp
 <aside id="adminSidebar" class="admin-sidebar fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-gray-200 bg-white transition-transform duration-200 lg:translate-x-0 dark:border-gray-700 dark:bg-gray-900">
     <div class="flex h-20 items-center px-7">
-        <img src="{{ asset('demo8/assets/media/demos/demo8/click-logo.webp') }}" alt="ClickGroup Gaming" class="h-12 w-44 object-contain">
+        <img src="{{ asset('images/caltechlogo.png') }}" alt="Caltech Permission Staff" class="h-12 w-44 object-contain">
     </div>
     <nav class="flex-1 overflow-y-auto px-3 py-3 text-sm">
         <a href="{{ route('dashboard') }}" class="admin-nav-item {{ request()->routeIs('dashboard*') ? 'active' : '' }}">
             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" stroke-width="1.7"/></svg><span>Dashboard</span>
         </a>
-        <a href="{{ route('dashboard') }}" class="admin-nav-item">
+        <a href="{{ route('approval') }}" class="admin-nav-item {{ request()->routeIs('approval*') ? 'active' : '' }}">
             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 3l7 3v5c0 4.5-2.8 8-7 10-4.2-2-7-5.5-7-10V6zM9 12l2 2 4-4"/></svg><span>Approval</span>
         </a>
         <a href="{{ route('request-permission') }}" class="admin-nav-item {{ request()->routeIs('request-permission', 'logpermissionajax') ? 'active' : '' }}">
@@ -34,6 +34,12 @@
         <div class="flex items-center gap-3">
             <span class="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 font-semibold text-blue-600">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</span>
             <div class="min-w-0 flex-1"><p class="m-0 truncate text-sm font-semibold text-gray-800 dark:text-gray-100">{{ Auth::user()->name }}</p><p class="m-0 text-xs capitalize text-gray-500">{{ Auth::user()->role }}</p></div>
+            <form method="POST" action="{{ route('logout') }}" class="m-0">
+                @csrf
+                <button type="submit" class="admin-logout-button" title="Logout" aria-label="Logout">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 17l5-5-5-5M15 12H3M14 4h5a2 2 0 012 2v12a2 2 0 01-2 2h-5"/></svg>
+                </button>
+            </form>
         </div>
     </div>
 </aside>
